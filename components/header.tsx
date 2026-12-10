@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { architectingIntelligence } from "@/content/architecting-intelligence";
 import site from "@/content/site-config.json";
 
 /**
@@ -52,7 +53,7 @@ export function Header() {
             <span className="publication-wordmark">{site.name}</span>
             <span className="publication-byline min-w-0">
               <span className="block truncate">{site.owner}</span>
-              <span className="hidden truncate text-xs xl:block">Public professional home</span>
+              <span className="hidden truncate text-xs sm:block">{architectingIntelligence.title}</span>
             </span>
           </Link>
           <div className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">

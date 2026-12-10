@@ -8,6 +8,7 @@ import { StructuredData } from "@/components/structured-data";
 import "./globals.css";
 import "./editorial-tokens.css";
 import "./publication-shell.css";
+import "./architecting-intelligence.css";
 
 export const metadata: Metadata = {
   title: "Ravikanth Seri | seri.ai",

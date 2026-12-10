@@ -44,6 +44,7 @@ import { OperationsRoomPreview } from "@/components/operations-room-preview";
 import { Portrait } from "@/components/portrait";
 import { Section } from "@/components/section";
 import { TrackedLink } from "@/components/tracked-link";
+import { architectingIntelligence } from "@/content/architecting-intelligence";
 import { homeArticles } from "@/content/home";
 import { professionalGraph, resume } from "@/content/site";
 
@@ -94,69 +95,96 @@ export default function Home() {
   return (
     <div className="publication-home">
       {/* 1 — HERO. Identity, specialty, production proof, two actions. */}
-      <section className="home-lead paper-surface border-b border-white/10">
-        <div className="publication-width home-lead-layout">
-          <div className="home-hero-grid">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-mint sm:text-sm">
-                Ravikanth Seri &mdash; Production AI systems for enterprise operations
-              </p>
-              <h1 className="home-title mt-4 text-white">
-                I build evidence-grounded AI systems for enterprise operations.
-              </h1>
-              <p className="home-intro mt-5 text-slate-200">
-                I maintain a shared store of what&apos;s true in production right now &mdash; who owns the failing thing, what changed, what depends on it, and which customer journey is hurt &mdash; each with a source and a time. An investigation agent reads that store, recommends a next step a person can refuse, and has to show its evidence.
-              </p>
-
-              <p className="home-proof mt-5 max-w-2xl border-l-2 border-mint/60 pl-4 text-slate-200 sm:pl-5">
-                I designed and ran an agent that investigates production outages that way &mdash; from first build through daily use. That system stays private. What&apos;s on this site is separate work you can inspect.
-                {" "}<Link href="/work#production-delivery" className="font-semibold text-mint underline decoration-mint/30 underline-offset-4">Read what I delivered and the published outcomes.</Link>
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <TrackedLink
-                  href="/investigation-room"
-                  eventName="homepage_cta_click"
-                  eventProperties={{ cta: "enter_operations_room" }}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded bg-mint px-6 py-3 text-base font-semibold text-ink"
-                >
-                  Enter the Operations Room <ArrowIcon size={18} />
-                </TrackedLink>
-                <TrackedLink
-                  href="/work"
-                  eventName="homepage_cta_click"
-                  eventProperties={{ cta: "explore_body_of_work" }}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded border border-white/25 px-6 py-3 text-base font-semibold text-white"
-                >
-                  Explore the body of work
-                </TrackedLink>
+      <section className="home-lead">
+        <div className="architecting-opening">
+          <div className="publication-width">
+            <div className="architecting-grid">
+              <div className="architecting-copy">
+                <p className="architecting-title">{architectingIntelligence.title}</p>
+                <p className="architecting-summary">{architectingIntelligence.summary}</p>
+                <h1 className="home-title">
+                  I build evidence-grounded AI systems for enterprise operations.
+                </h1>
+                <div className="architecting-cta">
+                  <TrackedLink
+                    href="/investigation-room"
+                    eventName="homepage_cta_click"
+                    eventProperties={{ cta: "enter_operations_room" }}
+                    className="bg-mint min-h-[48px]"
+                  >
+                    Enter the Operations Room
+                  </TrackedLink>
+                  <TrackedLink
+                    href="/work"
+                    eventName="homepage_cta_click"
+                    eventProperties={{ cta: "explore_body_of_work" }}
+                    className="border min-h-[48px]"
+                  >
+                    Explore the body of work
+                  </TrackedLink>
+                </div>
               </div>
+              <figure className="architecting-figure">
+                {/* eslint-disable-next-line @next/next/no-img-element -- The original, local vector needs no optimization. */}
+                <img
+                  src="/diagrams/architecting-intelligence-evidence.svg"
+                  alt="Signals and evidence feed an investigation harness with source checks, replay and policy. A person reviews the recommendation, and observed outcomes inform future context."
+                  width={560}
+                  height={420}
+                />
+              </figure>
             </div>
-
-            {/* Editorial portrait. The frame, mint edge, and quiet vignette live on Portrait size="xl".
-                The caption under the image is the byline. */}
-            <figure className="home-byline m-0">
-              <Portrait size="xl" />
-              <figcaption className="mt-5 max-w-xs">
-                <p className="text-lg font-semibold leading-7 text-white">{professionalGraph.identity.person}</p>
-                <p className="mt-1 text-sm leading-6 text-slate-300">AIOps Lead Architect</p>
-                <p className="mt-1 text-sm leading-6 text-slate-200">
-                  Production AI systems for enterprise operations.
-                </p>
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  {currentRole.organization} &middot; {resume.location} &middot; 15+ years in enterprise engineering
-                </p>
-                <Link
-                  href="/work"
-                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-mint underline decoration-mint/30 underline-offset-4 hover:decoration-mint"
-                >
-                  View the work <ArrowIcon size={16} />
-                </Link>
-              </figcaption>
-            </figure>
           </div>
+        </div>
+        <div className="architecting-flagship paper-surface">
+          <div className="publication-width py-10 sm:py-14">
+            <h2>{architectingIntelligence.flagship.title}</h2>
+            <p className="mt-4">{architectingIntelligence.flagship.summary}</p>
+            <ul className="architecting-proof-links mt-3" role="list">
+              {architectingIntelligence.proofLinks.map((link) => (
+                <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </div>
 
-          <HomeOrientation />
+        <div className="paper-surface">
+          <div className="publication-width home-lead-layout">
+            <div className="home-hero-grid">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-mint sm:text-sm">
+                  Ravikanth Seri &mdash; Production AI systems for enterprise operations
+                </p>
+                <p className="home-intro mt-5 text-slate-200">
+                  I maintain a shared store of what&apos;s true in production right now &mdash; who owns the failing thing, what changed, what depends on it, and which customer journey is hurt &mdash; each with a source and a time. An investigation agent reads that store, recommends a next step a person can refuse, and has to show its evidence.
+                </p>
+                <p className="home-proof mt-5 max-w-2xl border-l-2 border-mint/60 pl-4 text-slate-200 sm:pl-5">
+                  I designed and ran an agent that investigates production outages that way &mdash; from first build through daily use. That system stays private. What&apos;s on this site is separate work you can inspect.
+                  {" "}<Link href="/work#production-delivery" className="font-semibold text-mint underline decoration-mint/30 underline-offset-4">Read what I delivered and the published outcomes.</Link>
+                </p>
+              </div>
+              <figure className="home-byline m-0">
+                <Portrait size="xl" />
+                <figcaption className="mt-5 max-w-xs">
+                  <p className="text-lg font-semibold leading-7 text-white">{professionalGraph.identity.person}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">AIOps Lead Architect</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-200">
+                    Production AI systems for enterprise operations.
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">
+                    {currentRole.organization} &middot; {resume.location} &middot; 15+ years in enterprise engineering
+                  </p>
+                  <Link
+                    href="/work"
+                    className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-mint underline decoration-mint/30 underline-offset-4 hover:decoration-mint"
+                  >
+                    View the work <ArrowIcon size={16} />
+                  </Link>
+                </figcaption>
+              </figure>
+            </div>
+            <HomeOrientation />
+          </div>
         </div>
       </section>
 
