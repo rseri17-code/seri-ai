@@ -11,11 +11,11 @@ Result on this branch (after dependency work): exit 1, five matches in three fil
 | 2 | `CLAUDE_HANDOFF.md:1211` | "internal system names and unpublished" | internal system | FALSE POSITIVE | Same ruling, "remain prohibited". Denying sense. Names no system |
 | 3 | `CLAUDE_HANDOFF.md:1212` | "the current employer's internal platform name and its" | internal platform | FALSE POSITIVE | Continuation of the same sentence, "are still out". Denying sense. Names no system |
 | 4 | `lib/ai.ts:558` | "The record does not establish private implementation details, adoption, or outcomes." | private implementation | FALSE POSITIVE | Ask boundary copy. Sentence before it says "Employer work is not published here". Refusing sense |
-| 5 | `SECOND_BRAIN.md:3` | "private repository `rseri17-code/cognitive-os`" | private repository | FLAG FOR REVIEW | Not an employer system, metric, credential or customer, so not an exposure by the stated test. But the retired stub, tracked in a public repo, publishes the owner and name of a private repository |
+| 5 | `SECOND_BRAIN.md:3` | line 3 names the owner and repo of the retired file's private successor | private-repo naming | FLAG FOR REVIEW | Not an employer system, metric, credential or customer, so not an exposure by the stated test. The retired stub, tracked in a public repo, still advertises the name of a repo that is not public |
 
 Notes per match:
 
-- Matches 1 to 3 are not visitor-facing. They are in the agent handoff file, in the ruling that also records the owner's 2026-08-30 decision to publish employer names. Nothing in those lines names the internal platform or gives a figure.
+- Matches 1 to 3 are not visitor-facing. They are in the agent handoff file, in the ruling that also records the owner's 2026-08-30 decision to publish employer names. Nothing in those lines names the employer platform or gives a figure.
 - Match 4 is visitor-facing (Ask context string). It states a limit, so it is the behaviour the safety rules want. No edit proposed.
 - Match 5: `SECOND_BRAIN.md` was retired to a stub in `0d072be`. The repo name is Ravi's personal account and not employer-confidential, and the account name is already public. The open question is whether Ravi wants a private repo name advertised. No edit applied. If he does not, the exact replacement for line 3 would be: `**Canonical location:** a private repository, no longer tracked here.` That change would also break nothing in the scanner, since "private repository" followed by no guardrail word would still match, so a reword to avoid the phrase is needed too: `**Canonical location:** held privately, outside this repository.` Ravi approves public-safety exceptions; I made no edit.
 
