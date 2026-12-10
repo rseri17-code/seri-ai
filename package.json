@@ -56,11 +56,11 @@
     "@supabase/supabase-js": "^2.50.3",
     "framer-motion": "^12.23.0",
     "lucide-react": "^0.525.0",
-    "openai": "^5.8.2",
+    "openai": "^6.49.0",
     "posthog-js": "^1.256.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^3.25.67"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "postcss": "$postcss",
