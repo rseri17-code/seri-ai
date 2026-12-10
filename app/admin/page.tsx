@@ -3,7 +3,7 @@ import { Card } from "@/components/card";
 import { Section } from "@/components/section";
 import { articles, projects, architectureCards } from "@/content/site";
 import { askAlertSignals, askBlockedMetadataFields, askOperationalModes, askSafeMetadataFields, askSloTargets } from "@/lib/ask-observability";
-import { buildKnowledgeGraph, buildMonthlyNewsletterExport, buildPublishingIndex } from "@/lib/publishing";
+import { buildEditorialIndex, buildKnowledgeGraph, buildMonthlyNewsletterExport } from "@/lib/publishing";
 
 export const metadata: Metadata = {
   title: "Content Operations Dashboard | seri.ai",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  const publishingAssets = buildPublishingIndex();
+  const publishingAssets = buildEditorialIndex();
   const publishingGraph = buildKnowledgeGraph();
   const newsletterExport = buildMonthlyNewsletterExport("2026-07");
   const practitionerReviewContract = [

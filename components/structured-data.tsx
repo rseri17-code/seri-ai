@@ -17,6 +17,7 @@ function safeJson(value: unknown) {
 
 export function StructuredData() {
   const referenceAssets = contentRegistry
+    .filter((asset) => asset.status === "published")
     .filter((asset) => ["operational-intelligence-canonical-doctrine", "operational-intelligence-reference-architecture", "operational-intelligence-publication-pack", "operational-intelligence-evidence-pack"].includes(asset.slug))
     .map((asset) => ({
       "@type": "CreativeWork",

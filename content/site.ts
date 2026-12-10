@@ -4,6 +4,7 @@ import askQualityRubricData from "./ask-quality-rubric.json";
 import askLiveReviewPacketData from "./ask-live-review-packet.json";
 import articlesData from "./articles.json";
 import type { ResearchMetadata } from "./research-metadata";
+import { isPublicArticle, type ResearchLifecycle } from "./research-lifecycle";
 import principlesData from "./principles.json";
 import patternsData from "./patterns.json";
 import projectsData from "./projects.json";
@@ -71,6 +72,8 @@ export type Article = {
   author?: string;
   versionHistory?: PublicationRevision[];
   research?: ResearchMetadata;
+  lifecycle?: ResearchLifecycle;
+  synthetic?: boolean;
   reviewWorksheet?: {
     title: string;
     purpose: string;
@@ -92,7 +95,10 @@ export type Article = {
 const articleRecords: Array<Omit<Article, "research"> & { research?: unknown }> = articlesData;
 
 // The publishing gate validates JSON research metadata before deployment.
-export const articles = articleRecords as Article[];
+// allArticleRecords includes unpublished records. Only validators may import
+// it; every public projection reads `articles`, which passes isPublicArticle.
+export const allArticleRecords = articleRecords as Article[];
+export const articles = allArticleRecords.filter(isPublicArticle);
 
 export type Project = {
   slug: string;

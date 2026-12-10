@@ -1,4 +1,7 @@
 import * as z from "zod";
+import { researchDomainIds, researchLifecycleStates } from "./research-lifecycle";
+
+export * from "./research-lifecycle";
 
 const label = z.string().trim().min(1);
 const identifier = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -8,6 +11,13 @@ const httpsUrl = z.string().url().refine((url) => new URL(url).protocol === "htt
 
 export const researchMetadata = z.object({
   id: identifier,
+  // Taxonomy extension. Every field below is optional. Admission treats a
+  // research record with no lifecycle as not public (isPublicArticle).
+  lifecycle: z.enum(researchLifecycleStates).optional(),
+  synthetic: z.boolean().optional(),
+  domain: z.enum(researchDomainIds).optional(),
+  articleType: identifier.optional(),
+  classification: identifier.optional(),
   series: z.object({
     id: identifier,
     title: label,
