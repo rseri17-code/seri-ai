@@ -484,24 +484,30 @@ export function buildPublicSourceIndex(): PublicSource[] {
     status: "published" as const
   }));
 
-  const articleSources = articles.map((article) => ({
-    id: `article:${article.slug}`,
-    title: article.title,
-    description: article.dek,
-    content: `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`,
-    url: `/ideas/${article.slug}`,
-    type: "article" as const,
-    category: article.theme,
-    tags: [article.theme],
-    author: "Ravikanth Seri",
-    assetType: "article",
-    date: article.date,
-    frameworkLayers: [],
-    principles: [],
-    patterns: [],
-    products: [],
-    status: "published" as const
-  }));
+  const articleSources = articles.map((article) => {
+    const research = article.research;
+    const metadata = research ? [research.id, research.series.id, research.series.title, research.kind] : [];
+    const articleContent = `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`;
+
+    return {
+      id: `article:${article.slug}`,
+      title: article.title,
+      description: article.dek,
+      content: research ? `${[...metadata, article.author].filter(Boolean).join(". ")}. ${articleContent}` : articleContent,
+      url: `/ideas/${article.slug}`,
+      type: "article" as const,
+      category: article.theme,
+      tags: [article.theme, ...metadata],
+      author: article.author ?? "Ravikanth Seri",
+      assetType: "article",
+      date: article.date,
+      frameworkLayers: [],
+      principles: [],
+      patterns: [],
+      products: [],
+      status: "published" as const
+    };
+  });
 
   const registrySources = contentRegistry
     .filter((item) => item.status === "published")
