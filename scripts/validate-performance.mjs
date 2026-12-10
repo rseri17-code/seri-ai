@@ -1,10 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { htmlDirectories, nextDir, prerenderedHtml, staticDir } from "./lib-build-artifacts.mjs";
 
 const root = process.cwd();
-const nextDir = path.join(root, ".next");
-const staticDir = path.join(nextDir, "static");
-const serverAppDir = path.join(nextDir, "server", "app");
 const errors = [];
 
 const budgets = {
@@ -61,11 +59,13 @@ if (!fs.existsSync(nextDir)) {
   errors.push(".next is missing. Run npm run build before npm run validate:performance.");
 }
 
-if (fs.existsSync(staticDir)) {
+if (!fs.existsSync(staticDir)) {
+  errors.push(`Missing static build assets: ${path.relative(root, staticDir)}.`);
+} else {
   const staticFiles = walk(staticDir);
   const staticBytes = staticFiles.reduce((sum, file) => sum + fileSize(file), 0);
   if (staticBytes > budgets.staticDirBytes) {
-    errors.push(`.next/static is ${formatKb(staticBytes)}, above ${formatKb(budgets.staticDirBytes)} budget.`);
+    errors.push(`${path.relative(root, staticDir)} is ${formatKb(staticBytes)}, above ${formatKb(budgets.staticDirBytes)} budget.`);
   }
 
   for (const file of staticFiles) {
@@ -76,25 +76,23 @@ if (fs.existsSync(staticDir)) {
   }
 }
 
-if (fs.existsSync(serverAppDir)) {
-  const htmlFiles = walk(serverAppDir).filter((file) => file.endsWith(".html"));
-  for (const file of htmlFiles) {
-    const size = fileSize(file);
-    if (size > budgets.htmlFileBytes) {
-      errors.push(`${path.relative(root, file)} is ${formatKb(size)}, above ${formatKb(budgets.htmlFileBytes)} HTML budget.`);
-    }
+const htmlFiles = htmlDirectories.flatMap(walk).filter((file) => file.endsWith(".html"));
+for (const file of htmlFiles) {
+  const size = fileSize(file);
+  if (size > budgets.htmlFileBytes) {
+    errors.push(`${path.relative(root, file)} is ${formatKb(size)}, above ${formatKb(budgets.htmlFileBytes)} HTML budget.`);
   }
+}
 
-  for (const relative of criticalHtmlFiles) {
-    const file = path.join(serverAppDir, relative);
-    if (!fs.existsSync(file)) {
-      errors.push(`Missing critical prerendered HTML: ${path.relative(root, file)}`);
-      continue;
-    }
-    const size = fileSize(file);
-    if (size > budgets.criticalHtmlBytes) {
-      errors.push(`${path.relative(root, file)} is ${formatKb(size)}, above ${formatKb(budgets.criticalHtmlBytes)} critical-route budget.`);
-    }
+for (const relative of criticalHtmlFiles) {
+  const file = prerenderedHtml(relative);
+  if (!fs.existsSync(file)) {
+    errors.push(`Missing critical prerendered HTML: ${path.relative(root, file)}`);
+    continue;
+  }
+  const size = fileSize(file);
+  if (size > budgets.criticalHtmlBytes) {
+    errors.push(`${path.relative(root, file)} is ${formatKb(size)}, above ${formatKb(budgets.criticalHtmlBytes)} critical-route budget.`);
   }
 }
 

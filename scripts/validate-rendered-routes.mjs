@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { htmlDirectories, prerenderedHtml } from "./lib-build-artifacts.mjs";
 
 const root = process.cwd();
-const serverAppDir = path.join(root, ".next", "server", "app");
 const siteUrl = "https://seri-ai.vercel.app";
 const errors = [];
 
@@ -306,11 +306,11 @@ function metadataContent(html, selector) {
   return tag.match(/(?:href|content)="([^"]+)"/)?.[1] ?? "";
 }
 
-if (!fs.existsSync(serverAppDir)) {
-  errors.push(".next/server/app is missing. Run next build before rendered-route validation.");
+if (!htmlDirectories.some((directory) => fs.existsSync(directory))) {
+  errors.push("Build HTML directories are missing. Run next build before rendered-route validation.");
 } else {
   for (const contract of routeContracts) {
-    const file = path.join(serverAppDir, contract.file);
+    const file = prerenderedHtml(contract.file);
     expect(fs.existsSync(file), `${contract.route}: missing prerendered artifact ${path.relative(root, file)}`);
     if (!fs.existsSync(file)) {
       continue;
