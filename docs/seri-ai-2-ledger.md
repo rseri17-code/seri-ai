@@ -32,3 +32,21 @@ Baseline `0d072be` on `origin/main`. Integration is owned by the Codex orchestra
 | Release Engineer | `a9b359b` | Baseline, build and Chromium comparison evidence recorded |
 
 The integrated test suite passed all 124 deterministic Ask fixtures. The full default production pipeline passed on integrated implementation commit `5723943`, including 72 prerenders, 10 rendered-route contracts, and performance budgets. Subsequent lint remediation escaped JSX apostrophes without changing the rendered copy and retained the performance manifest parse. The Independent Reviewer observed zero automated WCAG A/AA findings in 12 route and viewport combinations and verified mobile contents navigation, the reservation's HTTP 404 and local Ask citations. The standalone public-safety scanner retained five inherited lexical matches with zero added matches. The Vercel connector could not locate the project. GitHub deployment history confirms a Vercel Git integration for branch previews.
+
+## Phase II (Chief Architect review follow-up)
+
+Base is PR #20 head `b7a2ae1`. Integration branch `claude/seri-ai-2-phase2-integ` merges six specialist branches, each built in its own worktree and run by a separate agent. Nothing is pushed, merged or deployed. PR #20 stays draft.
+
+| Lane | Branch suffix | Source commit | Result |
+| --- | --- | --- | --- |
+| Security and dependencies | p2-security | `a60805a` | Audit 16 to 0 without `--force`. Next 16.5.1, zod 4, openai 6. Public-safety scan classified. |
+| Strategy | p2-strategy | `4f5adc2` | Option B recommended. URL and id preservation map: 99 URLs, 59 content ids. |
+| Visual architecture | p2-design | `afe8eaa` | Site-wide findings, token architecture, homepage and discovery prototypes, contrast table. |
+| Editorial | p2-editorial | `c3706d2` | Data-driven article template and figure model. Synthetic fixture has no route and fails closed. |
+| Knowledge | p2-knowledge | `1e0d293` | Allow-list publishing admission, golden id snapshot, draft exclusion test with mutation check. |
+| Independent review | p2-review | `f573400` | Rendered-site review, seven claims audited, scored. |
+| Release | p2-release | `e77f4b2` | Fail-closed validation harness. Vercel Preview NOT VERIFIED. |
+
+Conflicts at integration: `content/research-metadata.ts` (zod import against taxonomy edits) and `package.json` (build chain). Both resolved by keeping both sides. The knowledge lane edited `content/site.ts`, `app/admin/page.tsx`, `components/structured-data.tsx` and `.gitignore` outside its named files; each edit was reviewed and is a status filter or a rename to the editorial index.
+
+Evidence is keyed to the exact commit by the harness receipt `receipt-<sha>.json`. The final integrated SHA is reported with the hand-off, since a file cannot name its own commit. Remaining owner decisions are in `docs/seri-ai-2-phase2/owner-decisions.md`.
