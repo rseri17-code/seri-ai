@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { productionDeliveryContent, productionDeliveryUrl } from "./production-delivery";
+import { isPublicArticle } from "../content/research-lifecycle";
 import { articles, askLiveReviewPacket, contentRegistry, identityAsset, keyboardAccessibilityWalkthroughs, mobileTouchWalkthroughs, nowPage, patterns, portraitIntake, practitionerReviewPacket, principles, professionalGraph, projectProof, projects, proofBacklog, publicCode, publicationSpine, qualityScorecard, resume, site, thesisRadar, thesisRadarLifecycle, visitorReviewKit } from "../content/site";
 
 export type WikiStatus = "draft" | "review" | "approved" | "published" | "archived";
@@ -484,9 +485,9 @@ export function buildPublicSourceIndex(): PublicSource[] {
     status: "published" as const
   }));
 
-  const articleSources = articles.map((article) => {
+  const articleSources = articles.filter(isPublicArticle).map((article) => {
     const research = article.research;
-    const metadata = research ? [research.id, research.series.id, research.series.title, research.kind] : [];
+    const metadata = research ? [research.id, research.series.id, research.series.title, research.kind, ...(research.domain ? [research.domain] : [])] : [];
     const articleContent = `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`;
 
     return {
