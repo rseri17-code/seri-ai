@@ -34,3 +34,9 @@ Baseline commit `0d072be`. The checkout contains 300 tracked files. This review 
 - Integrate on `codex/seri-ai-2` after independent review of shared contracts, draft exclusion, public safety, supported routes, and design changes. Run the full required `npm test` and `npm run build` before a push. Keep the PR in preview review and production under owner control.
 - Record browser and test evidence against the tested SHA, including before-and-after viewports, search and grounded Ask behavior, and performance. Treat static validators as guardrails and browser evidence as a separate gate.
 - The retired `SECOND_BRAIN.md` points away from this public repo and notes historical snapshots. Leave the repository's existing history and retired memory material outside this release and keep the ledger, captures, and public PR evidence free of private material.
+
+## Shared contract review receipt
+
+Reviewed Editorial Architect commit `12ea20a` and its Knowledge Engineer integration draft. The design keeps legacy article URLs and source identifiers, prioritizes related records only when published, and keeps schema execution in validation so the shared content barrel avoids an additional browser dependency. The discovery validator passed from the Knowledge Engineer checkout with 63 published assets and 50 RSS entries, including local Ask grounding and reservation isolation. Shared contract integration is approved pending the independent integrated review.
+
+On the architecture checkout, the handoff validator, source-level accessibility validator, and security hygiene checks passed. The standalone repository-wide public-safety scan reported five pre-existing matches and none in this architecture record. It remains a separate release-review item.
