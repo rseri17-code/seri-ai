@@ -201,30 +201,30 @@ export default function Home() {
           <p className="mt-6 max-w-2xl text-xl leading-9 text-slate-200 sm:text-2xl sm:leading-10">
             Much of the evidence an enterprise needs is already there. The problem is that it&apos;s scattered across systems that don&apos;t share the same understanding of what happened.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             Logs capture failures. Dependency graphs expose relationships. Business systems hold the commitments that matter. When evidence exists but system relationships have to be reconstructed every time, investigations slow down.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             Now imagine multiple AI agents doing the same work independently. Every agent pays the <strong className="font-semibold text-amber">Context Acquisition Tax</strong>.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             And when an agent has permission to act but lacks sufficient context, a plausible explanation can become an <strong className="font-semibold text-amber">Authorized Misfire</strong> &mdash; an action the system was permitted to take on context it should not have trusted. No rule was broken. When any of the four records &mdash; owner, change, dependency, or journey &mdash; is missing, older or thinner than the decision, or contradicted.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             A larger model cannot reconstruct relationships that were never established. The bottleneck isn&apos;t just comprehension. It&apos;s coherence.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             Operational intelligence needs a time-aware understanding of system state, dependencies, evidence, and business consequences. That&apos;s the role of an <strong className="font-semibold text-white">Operational Context Layer</strong> &mdash; not another centralized data store, but a logical layer that connects distributed evidence through shared operational context.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             This is also where specialized small language models earn their place: evaluated for bounded tasks, operating against coherent context rather than reconstructing it from scratch.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             The architectural shift isn&apos;t simply toward more intelligent agents. It&apos;s toward making the enterprise itself more understandable.
           </p>
           <Link
             href="/wiki/operational-intelligence-canonical-doctrine"
-            className="mt-8 inline-flex min-h-[44px] items-center gap-2 text-base font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
+            className="home-text-link mt-8 text-base"
           >
             Read the written model, and what would prove it wrong <ArrowIcon size={17} />
           </Link>
@@ -249,31 +249,31 @@ export default function Home() {
       <Section eyebrow="Selected work" title="Three bodies of work.">
         <div className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10">
           {selectedWork.map((item, i) => (
-            <article key={item.title} className="grid gap-6 bg-ink p-6 sm:p-8 lg:grid-cols-[0.44fr_0.56fr]">
+            <article key={item.title} className="home-work-row lg:grid-cols-[0.44fr_0.56fr]">
               <div>
                 <p className="font-mono text-sm text-mint">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-4 text-2xl font-semibold leading-tight text-white sm:text-3xl">{item.title}</h3>
+                <h3 className="home-work-title">{item.title}</h3>
                 <p className="work-status">
                   {item.status}
                 </p>
-                <p className="mt-6 text-base leading-8 text-slate-400">{item.problem}</p>
+                <p className="home-work-problem">{item.problem}</p>
               </div>
               <div className="lg:pt-14">
-                <p className="text-base leading-8 text-slate-200">{item.role}</p>
-                <dl className="mt-6 grid gap-4 border-t border-white/10 pt-6">
+                <p className="home-work-role">{item.role}</p>
+                <dl className="home-work-evidence">
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-signal">Proof</dt>
-                    <dd className="mt-2 text-sm leading-7 text-slate-300">{item.proof}</dd>
+                    <dt>Proof</dt>
+                    <dd>{item.proof}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-signal">Learned</dt>
-                    <dd className="mt-2 text-sm leading-7 text-slate-300">{item.outcome}</dd>
+                    <dt>Learned</dt>
+                    <dd>{item.outcome}</dd>
                   </div>
                 </dl>
                 {"href" in item ? (
                   <Link
                     href={item.href}
-                    className="mt-6 inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
+                    className="home-text-link mt-6"
                   >
                     {item.linkLabel} <ArrowIcon size={16} />
                   </Link>
@@ -307,7 +307,7 @@ export default function Home() {
         </p>
         <Link
           href="/background"
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
+          className="home-text-link mt-4"
         >
           See how the judgment formed <ArrowIcon size={16} />
         </Link>
@@ -322,9 +322,9 @@ export default function Home() {
                 href={`/ideas/${article.slug}`}
                 className="idea-row group sm:grid-cols-[auto_1fr]"
               >
-                <span className="font-mono text-sm text-slate-500 sm:pt-1.5">{String(i + 1).padStart(2, "0")}</span>
+                <span className="home-idea-number sm:pt-1.5">{String(i + 1).padStart(2, "0")}</span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-mint">
+                  <span className="home-idea-theme">
                     {article.theme}
                   </span>
                   <span className="idea-title sm:text-2xl">
@@ -339,12 +339,12 @@ export default function Home() {
           ))}
         </ol>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/ideas" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4">
+          <Link href="/ideas" className="home-text-link">
             All essays <ArrowIcon size={16} />
           </Link>
           <Link
             href="/patterns"
-            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
+            className="home-text-link"
           >
             The ten architecture patterns, in build order <ArrowIcon size={16} />
           </Link>
@@ -359,11 +359,11 @@ export default function Home() {
           <h2 className="text-3xl font-semibold leading-tight text-white md:text-4xl">
             If you are putting agents near production, I would like to hear how it is going.
           </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-6">
             A second opinion before putting an agent somewhere that matters. Building a production investigation
             loop. A conference or engineering forum. Hiring and collaboration conversations about production AI systems are welcome.
           </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
+          <p className="home-detail mt-5">
             Telling me where the written model is wrong is the most useful thing you can do with it.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-5">

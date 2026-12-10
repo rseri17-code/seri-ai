@@ -231,3 +231,68 @@
   .home-intro { line-height: 1.55; }
   .home-proof { font-size: 0.9rem; line-height: 1.55; }
 }
+
+.home-detail {
+  @apply max-w-2xl text-lg leading-9;
+  color: var(--editorial-muted);
+}
+
+.home-work-row {
+  @apply grid gap-6 p-6;
+  background-color: var(--editorial-paper);
+}
+
+@media (min-width: 640px) {
+  .home-work-row { padding: 2rem; }
+}
+
+.home-work-title {
+  @apply mt-4 text-2xl leading-tight;
+}
+
+@media (min-width: 640px) {
+  .home-work-title {
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+  }
+}
+
+.home-work-problem {
+  @apply mt-6 text-base leading-8;
+  color: var(--editorial-muted);
+}
+
+.home-work-role {
+  @apply text-base leading-8;
+}
+
+.home-work-evidence {
+  @apply mt-6 grid gap-4 border-t pt-6;
+  border-color: var(--editorial-rule);
+}
+
+.home-work-evidence dt,
+.home-idea-theme {
+  @apply text-xs font-semibold uppercase tracking-[0.14em];
+  color: var(--editorial-link);
+  font-family: var(--editorial-mono);
+}
+
+.home-work-evidence dd {
+  @apply mt-2 text-sm leading-7;
+  color: var(--editorial-muted);
+}
+
+.home-idea-number {
+  @apply text-sm;
+  color: var(--editorial-muted);
+  font-family: var(--editorial-mono);
+}
+
+.home-idea-theme { display: block; }
+
+.home-text-link {
+  @apply inline-flex min-h-[44px] items-center gap-2 font-semibold underline underline-offset-4;
+  color: var(--editorial-link);
+  text-decoration-color: var(--editorial-link);
+}
