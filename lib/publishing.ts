@@ -11,7 +11,8 @@ import {
   type ContentRegistryItem,
   type Pattern,
   type Principle,
-  type Project
+  type Project,
+  type PublicationRevision
 } from "../content/site";
 import { asSentence, formatNaturalList, getPublishedWikiNotes, proseList, type WikiNote } from "./content";
 
@@ -38,7 +39,8 @@ export type PublishingAsset = {
   products: string[];
   askQuestions: string[];
   content: string;
-  versionHistory: Array<{ version: string; date: string; note: string }>;
+  versionHistory: PublicationRevision[];
+  research?: Article["research"];
 };
 
 export type PublishingRelationship = {
@@ -191,6 +193,8 @@ function articleWorksheetContent(article: Article) {
 
 function articleAsset(article: Article): PublishingAsset {
   const content = `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`;
+  const versionHistory = article.versionHistory ?? baseVersion(article.date);
+  const seriesTags = article.research ? [article.research.series.title, article.research.id] : [];
   const frameworkLayers = inferFrameworkLayers(content, article.theme === "Operational Intelligence" ? frameworkLayerNames.slice(0, 3) : []);
   const asset: PublishingAsset = {
     id: `article:${article.slug}`,
@@ -200,12 +204,12 @@ function articleAsset(article: Article): PublishingAsset {
     url: `/ideas/${article.slug}`,
     assetType: "article",
     status: "published",
-    author,
+    author: article.author ?? author,
     date: article.date,
-    updatedAt: article.date,
+    updatedAt: versionHistory.at(-1)?.date ?? article.date,
     readingTime: article.readingTime || readingTime(content),
     topic: article.theme,
-    tags: unique([article.theme, ...frameworkLayers]),
+    tags: unique([article.theme, ...frameworkLayers, ...seriesTags]),
     frameworkLayers,
     principles: principles.filter((principle) => contentMatches(content, principle.tags)).map((principle) => principle.statement),
     patterns: patterns.filter((pattern) => contentMatches(content, [pattern.title, ...pattern.tags])).map((pattern) => `/patterns/${pattern.slug}`),
@@ -213,7 +217,8 @@ function articleAsset(article: Article): PublishingAsset {
     products: contentMatches(content, ["reasonops", "agentic", "operational intelligence"]) ? ["/products/reasonops"] : [],
     askQuestions: [],
     content,
-    versionHistory: baseVersion(article.date)
+    versionHistory,
+    ...(article.research ? { research: article.research } : {})
   };
   return { ...asset, askQuestions: inferAskQuestions(asset) };
 }
@@ -542,7 +547,9 @@ export function buildKnowledgeGraph() {
       if (source.patterns.includes(target.url)) relationships.push({ from: source.id, to: target.id, type: "cites-pattern", weight: 5 });
       if (source.principles.includes(target.title)) relationships.push({ from: source.id, to: target.id, type: "cites-principle", weight: 5 });
       if (source.products.includes(target.url)) relationships.push({ from: source.id, to: target.id, type: "supports-product", weight: 4 });
-      if (source.artifacts.includes(target.url)) relationships.push({ from: source.id, to: target.id, type: "related-artifact", weight: 4 });
+      if (source.artifacts.includes(target.url) || (target.status === "published" && source.research?.related.includes(target.url))) {
+        relationships.push({ from: source.id, to: target.id, type: "related-artifact", weight: 4 });
+      }
     }
   }
 
@@ -559,10 +566,14 @@ export function getRelatedAssets(asset: PublishingAsset, limit = 6) {
     }
   }
   return graph.nodes
-    .filter((node) => node.id !== asset.id)
-    .map((node) => ({ asset: node, score: scoreById.get(node.id) ?? 0 }))
-    .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score || b.asset.updatedAt.localeCompare(a.asset.updatedAt))
+    .filter((node) => node.id !== asset.id && node.status === "published")
+    .map((node) => ({
+      asset: node,
+      score: scoreById.get(node.id) ?? 0,
+      explicit: Number(asset.research?.related.includes(node.url) ?? false)
+    }))
+    .filter((item) => item.explicit || item.score > 0)
+    .sort((a, b) => b.explicit - a.explicit || b.score - a.score || b.asset.updatedAt.localeCompare(a.asset.updatedAt))
     .slice(0, limit)
     .map((item) => item.asset);
 }

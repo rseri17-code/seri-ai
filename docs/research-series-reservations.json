@@ -1,0 +1,14 @@
+{
+  "series": {
+    "id": "architecting-intelligence",
+    "title": "Architecting Intelligence"
+  },
+  "reservations": [
+    {
+      "id": "ai-001",
+      "number": 1,
+      "title": "The Architecture of Understanding",
+      "status": "reserved"
+    }
+  ]
+}

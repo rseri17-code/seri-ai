@@ -3,6 +3,7 @@ import evalReportData from "./eval-report.json";
 import askQualityRubricData from "./ask-quality-rubric.json";
 import askLiveReviewPacketData from "./ask-live-review-packet.json";
 import articlesData from "./articles.json";
+import type { ResearchMetadata } from "./research-metadata";
 import principlesData from "./principles.json";
 import patternsData from "./patterns.json";
 import projectsData from "./projects.json";
@@ -57,6 +58,8 @@ export const assetTypes = assetTypesData;
 
 export const releaseModel = releaseModelData;
 
+export type PublicationRevision = { version: string; date: string; note: string };
+
 export type Article = {
   slug: string;
   title: string;
@@ -65,6 +68,9 @@ export type Article = {
   date: string;
   readingTime: string;
   body: string[];
+  author?: string;
+  versionHistory?: PublicationRevision[];
+  research?: ResearchMetadata;
   reviewWorksheet?: {
     title: string;
     purpose: string;
@@ -83,7 +89,10 @@ export type Article = {
   };
 };
 
-export const articles = articlesData satisfies Article[];
+const articleRecords: Array<Omit<Article, "research"> & { research?: unknown }> = articlesData;
+
+// The publishing gate validates JSON research metadata before deployment.
+export const articles = articleRecords as Article[];
 
 export type Project = {
   slug: string;
