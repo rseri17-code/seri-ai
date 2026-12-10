@@ -55,8 +55,10 @@ function sandbox({ fixtures, control, mutate, drafts, inRepo, registry = true })
       fs.writeFileSync(path.join(dir, "content", "drafts", "fixtures.json"), JSON.stringify(planted.map((item) => item.record), null, 2));
     }
 
+    const wikiFixtureDirectory = drafts ? path.join(dir, "content", "drafts", "wiki") : path.join(dir, "content", "wiki");
+    fs.mkdirSync(wikiFixtureDirectory, { recursive: true });
     for (const variant of wikiVariants) {
-      fs.writeFileSync(path.join(dir, "content", "wiki", `${variant.slug}.mdx`), variant.mdx(variant.slug, variant.title));
+      fs.writeFileSync(path.join(wikiFixtureDirectory, `${variant.slug}.mdx`), variant.mdx(variant.slug, variant.title));
     }
     const registryPath = path.join(dir, "content", "content-registry.json");
     const registryRecords = JSON.parse(fs.readFileSync(registryPath, "utf8"));
@@ -223,12 +225,7 @@ function built() {
     const build = spawnSync(path.join(repo, "node_modules", ".bin", "next"), ["build"], { cwd: dir, encoding: "utf8", env: { ...process.env, NODE_ENV: undefined }, maxBuffer: 256 * 1024 * 1024 });
     if (build.status !== 0) return { failures: [`fixture build failed: ${(build.stderr || build.stdout).slice(-800)}`], checks: 0 };
     const failures = [];
-    // Wiki fixtures are read from disk by content/wiki at build time; non-published ones must not be rendered or bundled as text.
-    // .nft.json files list traced input paths for server functions. They are not served; report them, do not fail on them.
-    const all = scanTree(path.join(dir, ".next"), needles, (p) => p.includes(`${path.sep}cache${path.sep}`) || p.endsWith(".map"));
-    const nextHits = all.filter((hit) => !hit.endsWith(".nft.json"));
-    const traced = all.filter((hit) => hit.endsWith(".nft.json"));
-    if (traced.length) console.log(`NOTE: ${traced.length} non-published file paths appear in .nft.json server traces (paths only, not served).`);
+    const nextHits = scanTree(path.join(dir, ".next"), needles, (p) => p.includes(`${path.sep}cache${path.sep}`) || p.endsWith(".map"));
     const publicHits = scanTree(path.join(dir, "public"), needles);
     for (const hit of [...nextHits, ...publicHits]) failures.push(`LEAK (built): ${hit}`);
     return { failures, checks: needles.length * 2, built: true };
@@ -254,7 +251,7 @@ function realNonPublicNeedles() {
 function scanReal() {
   const needles = realNonPublicNeedles();
   const failures = [];
-  const skip = (p) => p.includes(`${path.sep}cache${path.sep}`) || p.endsWith(".map") || p.endsWith(".nft.json");
+  const skip = (p) => p.includes(`${path.sep}cache${path.sep}`) || p.endsWith(".map");
   if (!fs.existsSync(path.join(repo, ".next"))) return { failures: ["real build output .next is missing; run next build before --built"], checks: 0 };
   for (const hit of [...scanTree(path.join(repo, ".next"), needles, skip), ...scanTree(path.join(repo, "public"), needles)]) failures.push(`LEAK (real build): ${hit}`);
   return { failures, checks: needles.length * 2 };

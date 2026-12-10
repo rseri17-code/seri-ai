@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: {
+    "/*": ["./content/drafts/**/*"],
+    "next-server": ["./content/drafts/**/*"]
+  },
   staticPageGenerationTimeout: 180,
   async headers() {
     // `next start` does not read vercel.json. These match the deployment headers.

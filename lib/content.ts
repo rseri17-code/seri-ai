@@ -341,21 +341,14 @@ function articleWorksheetContent(article: (typeof articles)[number]) {
   ].join(" ");
 }
 
-export function getAllWikiNotes(): WikiNote[] {
-  if (allWikiNotesCache) {
-    return allWikiNotesCache;
-  }
+function readWikiNotes(directory: string): WikiNote[] {
+  if (!fs.existsSync(directory)) return [];
 
-  if (!fs.existsSync(wikiDir)) {
-    allWikiNotesCache = [];
-    return allWikiNotesCache;
-  }
-
-  allWikiNotesCache = fs
-    .readdirSync(wikiDir)
+  return fs
+    .readdirSync(directory)
     .filter((file) => file.endsWith(".mdx"))
     .map((file) => {
-      const raw = fs.readFileSync(path.join(wikiDir, file), "utf8");
+      const raw = fs.readFileSync(path.join(directory, file), "utf8");
       const { metadata, body } = parseFrontmatter(raw);
       const slug = file.replace(/\.mdx$/, "");
 
@@ -375,7 +368,13 @@ export function getAllWikiNotes(): WikiNote[] {
       };
     })
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+}
 
+export function getAllWikiNotes(): WikiNote[] {
+  allWikiNotesCache ??= [
+    ...readWikiNotes(wikiDir),
+    ...readWikiNotes(path.join(process.cwd(), "content", "drafts", "wiki"))
+  ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   return allWikiNotesCache;
 }
 
@@ -384,7 +383,7 @@ export function getPublishedWikiNotes() {
     return publishedWikiNotesCache;
   }
 
-  publishedWikiNotesCache = getAllWikiNotes().filter((note) => note.status === "published");
+  publishedWikiNotesCache = readWikiNotes(wikiDir).filter((note) => note.status === "published");
   return publishedWikiNotesCache;
 }
 

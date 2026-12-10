@@ -171,13 +171,16 @@ function requireJsonObject(filePath, label) {
   return data;
 }
 
-const files = fs.existsSync(wikiDir) ? fs.readdirSync(wikiDir).filter((file) => file.endsWith(".mdx")) : [];
+const wikiDraftDir = path.join(root, "content", "drafts", "wiki");
+const files = [wikiDir, wikiDraftDir].flatMap((directory) => fs.existsSync(directory)
+  ? fs.readdirSync(directory).filter((file) => file.endsWith(".mdx")).map((file) => ({ directory, file }))
+  : []);
 const homePageSource = fs.readFileSync(homePagePath, "utf8");
-const slugs = new Set(files.map((file) => file.replace(/\.mdx$/, "")));
+const slugs = new Set(files.map(({ file }) => file.replace(/\.mdx$/, "")));
 let publishedCount = 0;
 
-for (const file of files) {
-  const raw = fs.readFileSync(path.join(wikiDir, file), "utf8");
+for (const { directory, file } of files) {
+  const raw = fs.readFileSync(path.join(directory, file), "utf8");
   const { metadata, body } = parseFrontmatter(raw, file);
 
   for (const field of requiredFields) {
@@ -192,6 +195,10 @@ for (const file of files) {
 
   if (!Array.isArray(metadata.tags) || metadata.tags.length === 0) {
     errors.push(`${file}: tags must be a non-empty array`);
+  }
+
+  if ((metadata.status === "published") !== (directory === wikiDir)) {
+    errors.push(`${file}: keep published notes in content/wiki and withheld notes in content/drafts/wiki`);
   }
 
   if (metadata.status === "published") {
