@@ -22,11 +22,11 @@ const rulings = [
     file: "app/page.tsx",
     ruledOn: "2026-08-30",
     decision:
-      "Homepage redesign brief. Ravikanth ruled that identity comes before doctrine: the H1 states what he builds in the first person, the production accomplishment is prominent rather than footer copy, and there are exactly two primary actions. The misfire hook is kept as the signature thesis but moves beneath the identity layer, where it deepens comprehension instead of delaying it. This supersedes the 2026-08-29 hero freeze, which pinned the misfire line as the H1. On 2026-09-21 he locked the hero lead and recent paragraph in plain speech and repointed the hero accomplishment pin off the thesis-to-production stack. H1 and both CTAs stay.",
+      "Homepage redesign brief. Ravikanth ruled that identity comes before doctrine: the H1 states what he builds in the first person, the production accomplishment is prominent rather than footer copy, and there are exactly two primary actions. The misfire hook is kept as the signature thesis but moves beneath the identity layer, where it deepens comprehension instead of delaying it. This supersedes the 2026-08-29 hero freeze, which pinned the misfire line as the H1. On 2026-09-21 he locked the hero lead and recent paragraph in plain speech and repointed the hero accomplishment pin off the thesis-to-production stack. H1 and both CTAs stay. The 2026-10-27 homepage revision retains the Authorized Misfire below the hero and leads with operational coherence.",
     required: [
       "I build evidence-grounded AI systems for enterprise operations.",
-      "AI agents don&apos;t misfire because they lack intelligence.",
-      "the Authorized Misfire",
+      "Operational understanding cannot be fragmented.",
+      "Authorized Misfire</strong> &mdash; an action",
       // 2026-09-21: Ravikanth locked the hero lead and recent paragraph in plain speech.
       // The production accomplishment stays in the hero. This replaces the hero pin
       // "enterprise SRE investigation agent from thesis to production" (that phrase
