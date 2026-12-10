@@ -50,4 +50,22 @@ Note: `validate:rendered` and `validate:performance` may require a built `.next`
 
 ### Dry run
 
-DRYRUN_PLACEHOLDER
+Run once on commit `c026742` (harness plus this doc; code identical to `b7a2ae1`), after `npm ci` (outside the harness). Node and npm as recorded in the receipt. Receipt: `/home/claude/evidence/release/matrix/<sha>/receipt-<sha>.json`, per-gate logs beside it. Baseline logs were idle (not being written) when this ran. A dirty tree was also tested and refused with exit 66.
+
+| Gate | Exit | Seconds |
+| --- | --- | --- |
+| npm ls --all | 0 | 1 |
+| npm audit --json | 1 | 2 |
+| npm test | 0 | 21 |
+| npm run lint | 0 | 20 |
+| typecheck | 0 | 9 |
+| npm run build | 0 | 85 |
+| validate: deployment, security, routes, rendered, publishing, discovery, a11y, performance, links | 0 each | under 2 each |
+| scan:public-safety | 1 | 0 |
+| audit:security | 1 | 7 |
+
+Verdict FAIL, three gates.
+
+- Audit: 16 vulnerabilities (9 moderate, 5 high, 2 critical), identical counts to `/home/claude/evidence/audit-baseline.json`. Includes zod and openai (zod high, fix is a breaking bump). `npm audit` and `audit:security` are the same finding counted twice.
+- scan:public-safety: 5 hits, in `CLAUDE_HANDOFF.md` (lines 1184, 1211, 1212, prose restating the rule), `SECOND_BRAIN.md:3`, and `lib/ai.ts:558`. Not triaged here and not compared against baseline; they look like rule-text matches, not leaked employer data, but that is unconfirmed. Owner or Agent 7b to triage.
+
