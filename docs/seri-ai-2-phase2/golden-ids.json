@@ -1,0 +1,1313 @@
+{
+  "baselineCommit": "b7a2ae1bf8c57c40582137ed3a40bba63746bc4b",
+  "site": "https://seri-ai.vercel.app",
+  "publishingIndex": [
+    {
+      "id": "article:agentic-incident-investigation",
+      "url": "/ideas/agentic-incident-investigation",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:agentic-systems-need-operating-models",
+      "url": "/ideas/agentic-systems-need-operating-models",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:ai-evaluation-is-operational-risk-management",
+      "url": "/ideas/ai-evaluation-is-operational-risk-management",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:batch-intelligence",
+      "url": "/ideas/batch-intelligence",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:causal-graphs-earned-through-investigation",
+      "url": "/ideas/causal-graphs-earned-through-investigation",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:evaluating-ai-for-operational-work",
+      "url": "/ideas/evaluating-ai-for-operational-work",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:incident-investigation-as-a-product-experience",
+      "url": "/ideas/incident-investigation-as-a-product-experience",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:knowledge-graphs-as-operational-memory",
+      "url": "/ideas/knowledge-graphs-as-operational-memory",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:oi-room-001-control-comparison",
+      "url": "/ideas/oi-room-001-control-comparison",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:operational-intelligence-is-the-new-control-plane",
+      "url": "/ideas/operational-intelligence-is-the-new-control-plane",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:the-operational-intelligence-stack",
+      "url": "/ideas/the-operational-intelligence-stack",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:transaction-intelligence-for-complex-enterprises",
+      "url": "/ideas/transaction-intelligence-for-complex-enterprises",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "article:why-dashboards-are-not-intelligence",
+      "url": "/ideas/why-dashboards-are-not-intelligence",
+      "assetType": "article",
+      "status": "published"
+    },
+    {
+      "id": "pattern:agentic-incident-investigation",
+      "url": "/patterns/agentic-incident-investigation",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:change-impact-reasoning",
+      "url": "/patterns/change-impact-reasoning",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:confidence-calibrated-rca",
+      "url": "/patterns/confidence-calibrated-rca",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:evaluation-and-replay",
+      "url": "/patterns/evaluation-and-replay",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:human-in-the-loop-operational-ai",
+      "url": "/patterns/human-in-the-loop-operational-ai",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:operational-memory",
+      "url": "/patterns/operational-memory",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:shared-context-for-enterprise-agents",
+      "url": "/patterns/shared-context-for-enterprise-agents",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:topology-aware-reasoning",
+      "url": "/patterns/topology-aware-reasoning",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "pattern:transaction-journey-reconstruction",
+      "url": "/patterns/transaction-journey-reconstruction",
+      "assetType": "pattern",
+      "status": "published"
+    },
+    {
+      "id": "principle:boundaries-not-just-intelligence",
+      "url": "/principles#boundaries-not-just-intelligence",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:clarity-not-dashboards",
+      "url": "/principles#clarity-not-dashboards",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:deterministic-workflows",
+      "url": "/principles#deterministic-workflows",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:evaluation-control-system",
+      "url": "/principles#evaluation-control-system",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:evidence-before-conclusions",
+      "url": "/principles#evidence-before-conclusions",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:explain-used-and-ignored",
+      "url": "/principles#explain-used-and-ignored",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:human-decision-loop",
+      "url": "/principles#human-decision-loop",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:operational-memory-accumulates",
+      "url": "/principles#operational-memory-accumulates",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:shared-context",
+      "url": "/principles#shared-context",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "principle:transaction-journeys",
+      "url": "/principles#transaction-journeys",
+      "assetType": "principle",
+      "status": "published"
+    },
+    {
+      "id": "profile:operational-intelligence-publication-spine",
+      "url": "/library",
+      "assetType": "system",
+      "status": "published"
+    },
+    {
+      "id": "project:ai-evaluation-workbench",
+      "url": "/projects/ai-evaluation-workbench",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "project:ai-incident-investigation-simulator",
+      "url": "/projects/ai-incident-investigation-simulator",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "project:codebase-memory",
+      "url": "/projects/codebase-memory",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "project:operational-intelligence-copilot",
+      "url": "/projects/operational-intelligence-copilot",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "project:transaction-graph-explorer",
+      "url": "/projects/transaction-graph-explorer",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:decision-packet-example",
+      "url": "/publication-pack/decision-packet-example.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:oi-room-001-printable-walkthrough",
+      "url": "/publication-pack/oi-room-001-printable-walkthrough.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-comparison-tables",
+      "url": "/publication-pack/operational-intelligence-comparison-tables.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-conformance-profile",
+      "url": "/publication-pack/operational-intelligence-conformance-profile.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-diagrams",
+      "url": "/publication-pack/operational-intelligence-diagrams.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-evidence-pack-markdown",
+      "url": "/publication-pack/operational-intelligence-evidence-pack.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-executive-summary",
+      "url": "/publication-pack/operational-intelligence-executive-summary.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-glossary-card",
+      "url": "/publication-pack/operational-intelligence-glossary-card.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "reference:operational-intelligence-reference-architecture-v1",
+      "url": "/operational-intelligence-reference-architecture-v1.md",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "registry:ask-ravikanth",
+      "url": "/ask",
+      "assetType": "system",
+      "status": "published"
+    },
+    {
+      "id": "registry:evidence-graph-model",
+      "url": "/patterns/evidence-driven-rca",
+      "assetType": "framework",
+      "status": "published"
+    },
+    {
+      "id": "registry:operational-intelligence-canonical-doctrine",
+      "url": "/wiki/operational-intelligence-canonical-doctrine",
+      "assetType": "framework",
+      "status": "published"
+    },
+    {
+      "id": "registry:operational-intelligence-evidence-pack",
+      "url": "/wiki/operational-intelligence-evidence-pack",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "registry:operational-intelligence-framework",
+      "url": "/framework",
+      "assetType": "framework",
+      "status": "published"
+    },
+    {
+      "id": "registry:operational-intelligence-publication-pack",
+      "url": "/wiki/operational-intelligence-publication-pack",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "registry:operational-intelligence-reference-architecture",
+      "url": "/wiki/operational-intelligence-reference-architecture",
+      "assetType": "framework",
+      "status": "published"
+    },
+    {
+      "id": "registry:operations-room",
+      "url": "/investigation-room",
+      "assetType": "artifact",
+      "status": "published"
+    },
+    {
+      "id": "registry:professional-background",
+      "url": "/background",
+      "assetType": "system",
+      "status": "published"
+    },
+    {
+      "id": "registry:ravikanth-seri-work-index",
+      "url": "/work",
+      "assetType": "system",
+      "status": "published"
+    },
+    {
+      "id": "registry:reasonops",
+      "url": "/products/reasonops",
+      "assetType": "product",
+      "status": "published"
+    },
+    {
+      "id": "registry:replay-seed-model",
+      "url": "/wiki/evaluation-and-replay",
+      "assetType": "framework",
+      "status": "published"
+    },
+    {
+      "id": "wiki:evidence-before-conclusions",
+      "url": "/wiki/evidence-before-conclusions",
+      "assetType": "field-note",
+      "status": "published"
+    },
+    {
+      "id": "wiki:operational-memory",
+      "url": "/wiki/operational-memory",
+      "assetType": "field-note",
+      "status": "published"
+    },
+    {
+      "id": "wiki:shared-context-for-enterprise-agents",
+      "url": "/wiki/shared-context-for-enterprise-agents",
+      "assetType": "field-note",
+      "status": "published"
+    },
+    {
+      "id": "wiki:transaction-journeys",
+      "url": "/wiki/transaction-journeys",
+      "assetType": "field-note",
+      "status": "published"
+    }
+  ],
+  "graphNodeIds": [
+    "article:agentic-incident-investigation",
+    "article:agentic-systems-need-operating-models",
+    "article:ai-evaluation-is-operational-risk-management",
+    "article:batch-intelligence",
+    "article:causal-graphs-earned-through-investigation",
+    "article:evaluating-ai-for-operational-work",
+    "article:incident-investigation-as-a-product-experience",
+    "article:knowledge-graphs-as-operational-memory",
+    "article:oi-room-001-control-comparison",
+    "article:operational-intelligence-is-the-new-control-plane",
+    "article:the-operational-intelligence-stack",
+    "article:transaction-intelligence-for-complex-enterprises",
+    "article:why-dashboards-are-not-intelligence",
+    "pattern:agentic-incident-investigation",
+    "pattern:change-impact-reasoning",
+    "pattern:confidence-calibrated-rca",
+    "pattern:evaluation-and-replay",
+    "pattern:human-in-the-loop-operational-ai",
+    "pattern:operational-memory",
+    "pattern:shared-context-for-enterprise-agents",
+    "pattern:topology-aware-reasoning",
+    "pattern:transaction-journey-reconstruction",
+    "principle:boundaries-not-just-intelligence",
+    "principle:clarity-not-dashboards",
+    "principle:deterministic-workflows",
+    "principle:evaluation-control-system",
+    "principle:evidence-before-conclusions",
+    "principle:explain-used-and-ignored",
+    "principle:human-decision-loop",
+    "principle:operational-memory-accumulates",
+    "principle:shared-context",
+    "principle:transaction-journeys",
+    "profile:operational-intelligence-publication-spine",
+    "project:ai-evaluation-workbench",
+    "project:ai-incident-investigation-simulator",
+    "project:codebase-memory",
+    "project:operational-intelligence-copilot",
+    "project:transaction-graph-explorer",
+    "reference:decision-packet-example",
+    "reference:oi-room-001-printable-walkthrough",
+    "reference:operational-intelligence-comparison-tables",
+    "reference:operational-intelligence-conformance-profile",
+    "reference:operational-intelligence-diagrams",
+    "reference:operational-intelligence-evidence-pack-markdown",
+    "reference:operational-intelligence-executive-summary",
+    "reference:operational-intelligence-glossary-card",
+    "reference:operational-intelligence-reference-architecture-v1",
+    "registry:ask-ravikanth",
+    "registry:evidence-graph-model",
+    "registry:operational-intelligence-canonical-doctrine",
+    "registry:operational-intelligence-evidence-pack",
+    "registry:operational-intelligence-framework",
+    "registry:operational-intelligence-publication-pack",
+    "registry:operational-intelligence-reference-architecture",
+    "registry:operations-room",
+    "registry:professional-background",
+    "registry:ravikanth-seri-work-index",
+    "registry:reasonops",
+    "registry:replay-seed-model",
+    "wiki:evidence-before-conclusions",
+    "wiki:operational-memory",
+    "wiki:shared-context-for-enterprise-agents",
+    "wiki:transaction-journeys"
+  ],
+  "publicSources": [
+    {
+      "id": "article:agentic-incident-investigation",
+      "url": "/ideas/agentic-incident-investigation"
+    },
+    {
+      "id": "article:agentic-systems-need-operating-models",
+      "url": "/ideas/agentic-systems-need-operating-models"
+    },
+    {
+      "id": "article:ai-evaluation-is-operational-risk-management",
+      "url": "/ideas/ai-evaluation-is-operational-risk-management"
+    },
+    {
+      "id": "article:batch-intelligence",
+      "url": "/ideas/batch-intelligence"
+    },
+    {
+      "id": "article:causal-graphs-earned-through-investigation",
+      "url": "/ideas/causal-graphs-earned-through-investigation"
+    },
+    {
+      "id": "article:evaluating-ai-for-operational-work",
+      "url": "/ideas/evaluating-ai-for-operational-work"
+    },
+    {
+      "id": "article:incident-investigation-as-a-product-experience",
+      "url": "/ideas/incident-investigation-as-a-product-experience"
+    },
+    {
+      "id": "article:knowledge-graphs-as-operational-memory",
+      "url": "/ideas/knowledge-graphs-as-operational-memory"
+    },
+    {
+      "id": "article:oi-room-001-control-comparison",
+      "url": "/ideas/oi-room-001-control-comparison"
+    },
+    {
+      "id": "article:operational-intelligence-is-the-new-control-plane",
+      "url": "/ideas/operational-intelligence-is-the-new-control-plane"
+    },
+    {
+      "id": "article:the-operational-intelligence-stack",
+      "url": "/ideas/the-operational-intelligence-stack"
+    },
+    {
+      "id": "article:transaction-intelligence-for-complex-enterprises",
+      "url": "/ideas/transaction-intelligence-for-complex-enterprises"
+    },
+    {
+      "id": "article:why-dashboards-are-not-intelligence",
+      "url": "/ideas/why-dashboards-are-not-intelligence"
+    },
+    {
+      "id": "download:oi-room-001-printable-walkthrough",
+      "url": "/downloads/oi-room-001-printable-walkthrough.pdf"
+    },
+    {
+      "id": "download:operational-intelligence-evidence-pack",
+      "url": "/downloads/operational-intelligence-evidence-pack.pdf"
+    },
+    {
+      "id": "download:operational-intelligence-publication-pack",
+      "url": "/downloads/operational-intelligence-publication-pack.pdf"
+    },
+    {
+      "id": "pattern:agentic-incident-investigation",
+      "url": "/patterns/agentic-incident-investigation"
+    },
+    {
+      "id": "pattern:change-impact-reasoning",
+      "url": "/patterns/change-impact-reasoning"
+    },
+    {
+      "id": "pattern:confidence-calibrated-rca",
+      "url": "/patterns/confidence-calibrated-rca"
+    },
+    {
+      "id": "pattern:evaluation-and-replay",
+      "url": "/patterns/evaluation-and-replay"
+    },
+    {
+      "id": "pattern:evidence-driven-rca",
+      "url": "/patterns/evidence-driven-rca"
+    },
+    {
+      "id": "pattern:human-in-the-loop-operational-ai",
+      "url": "/patterns/human-in-the-loop-operational-ai"
+    },
+    {
+      "id": "pattern:operational-memory",
+      "url": "/patterns/operational-memory"
+    },
+    {
+      "id": "pattern:shared-context-for-enterprise-agents",
+      "url": "/patterns/shared-context-for-enterprise-agents"
+    },
+    {
+      "id": "pattern:topology-aware-reasoning",
+      "url": "/patterns/topology-aware-reasoning"
+    },
+    {
+      "id": "pattern:transaction-journey-reconstruction",
+      "url": "/patterns/transaction-journey-reconstruction"
+    },
+    {
+      "id": "principle:boundaries-not-just-intelligence",
+      "url": "/principles#boundaries-not-just-intelligence"
+    },
+    {
+      "id": "principle:clarity-not-dashboards",
+      "url": "/principles#clarity-not-dashboards"
+    },
+    {
+      "id": "principle:deterministic-workflows",
+      "url": "/principles#deterministic-workflows"
+    },
+    {
+      "id": "principle:evaluation-control-system",
+      "url": "/principles#evaluation-control-system"
+    },
+    {
+      "id": "principle:evidence-before-conclusions",
+      "url": "/principles#evidence-before-conclusions"
+    },
+    {
+      "id": "principle:explain-used-and-ignored",
+      "url": "/principles#explain-used-and-ignored"
+    },
+    {
+      "id": "principle:human-decision-loop",
+      "url": "/principles#human-decision-loop"
+    },
+    {
+      "id": "principle:operational-memory-accumulates",
+      "url": "/principles#operational-memory-accumulates"
+    },
+    {
+      "id": "principle:shared-context",
+      "url": "/principles#shared-context"
+    },
+    {
+      "id": "principle:transaction-journeys",
+      "url": "/principles#transaction-journeys"
+    },
+    {
+      "id": "profile:first-impression-evidence-capture",
+      "url": "/contact"
+    },
+    {
+      "id": "profile:first-time-visitor-review-kit",
+      "url": "/work"
+    },
+    {
+      "id": "profile:operational-intelligence-proof-backlog",
+      "url": "/wiki/operational-intelligence-evidence-pack"
+    },
+    {
+      "id": "profile:operational-intelligence-publication-spine",
+      "url": "/library"
+    },
+    {
+      "id": "profile:operational-intelligence-thesis-radar",
+      "url": "/framework"
+    },
+    {
+      "id": "profile:production-delivery",
+      "url": "/work#production-delivery"
+    },
+    {
+      "id": "profile:ravikanth-seri-current-research",
+      "url": "/now"
+    },
+    {
+      "id": "profile:ravikanth-seri-identity-asset",
+      "url": "/identity/ravikanth-seri-identity-mark.svg"
+    },
+    {
+      "id": "profile:ravikanth-seri-project-proof",
+      "url": "/work"
+    },
+    {
+      "id": "profile:ravikanth-seri-public-code",
+      "url": "/work"
+    },
+    {
+      "id": "profile:ravikanth-seri-public-work",
+      "url": "/work"
+    },
+    {
+      "id": "profile:ravikanth-seri-resume-evidence",
+      "url": "/resume"
+    },
+    {
+      "id": "profile:seri-ai-quality-scorecard",
+      "url": "/wiki/operational-intelligence-evidence-pack"
+    },
+    {
+      "id": "profile:visitor-success-map",
+      "url": "/work"
+    },
+    {
+      "id": "project:ai-evaluation-workbench",
+      "url": "/projects/ai-evaluation-workbench"
+    },
+    {
+      "id": "project:ai-incident-investigation-simulator",
+      "url": "/projects/ai-incident-investigation-simulator"
+    },
+    {
+      "id": "project:codebase-memory",
+      "url": "/projects/codebase-memory"
+    },
+    {
+      "id": "project:operational-intelligence-copilot",
+      "url": "/projects/operational-intelligence-copilot"
+    },
+    {
+      "id": "project:transaction-graph-explorer",
+      "url": "/projects/transaction-graph-explorer"
+    },
+    {
+      "id": "reference:ask-ravi-live-review-packet",
+      "url": "/publication-pack/ask-ravi-live-review-packet.md"
+    },
+    {
+      "id": "reference:batch-intelligence",
+      "url": "/framework#batch-intelligence"
+    },
+    {
+      "id": "reference:decision-packet-example",
+      "url": "/publication-pack/decision-packet-example.md"
+    },
+    {
+      "id": "reference:keyboard-accessibility-walkthroughs-2026-08-22",
+      "url": "/visual-qa/2026-08-22/keyboard-accessibility-walkthroughs.md"
+    },
+    {
+      "id": "reference:mobile-touch-walkthroughs-2026-08-22",
+      "url": "/visual-qa/2026-08-22/mobile-touch-walkthroughs.md"
+    },
+    {
+      "id": "reference:oi-room-001-printable-walkthrough",
+      "url": "/publication-pack/oi-room-001-printable-walkthrough.md"
+    },
+    {
+      "id": "reference:operational-intelligence-comparison-tables",
+      "url": "/publication-pack/operational-intelligence-comparison-tables.md"
+    },
+    {
+      "id": "reference:operational-intelligence-conformance-profile",
+      "url": "/publication-pack/operational-intelligence-conformance-profile.md"
+    },
+    {
+      "id": "reference:operational-intelligence-diagrams",
+      "url": "/publication-pack/operational-intelligence-diagrams.md"
+    },
+    {
+      "id": "reference:operational-intelligence-evidence-pack-markdown",
+      "url": "/publication-pack/operational-intelligence-evidence-pack.md"
+    },
+    {
+      "id": "reference:operational-intelligence-executive-summary",
+      "url": "/publication-pack/operational-intelligence-executive-summary.md"
+    },
+    {
+      "id": "reference:operational-intelligence-glossary-card",
+      "url": "/publication-pack/operational-intelligence-glossary-card.md"
+    },
+    {
+      "id": "reference:operational-intelligence-reference-architecture-v1",
+      "url": "/operational-intelligence-reference-architecture-v1.md"
+    },
+    {
+      "id": "reference:ravikanth-seri-portrait-intake",
+      "url": "/identity/portrait-intake.md"
+    },
+    {
+      "id": "reference:ravikanth-seri-practitioner-review-packet",
+      "url": "/publication-pack/ravikanth-seri-practitioner-review-packet.md"
+    },
+    {
+      "id": "reference:visual-qa-2026-08-22",
+      "url": "/visual-qa/2026-08-22/report.md"
+    },
+    {
+      "id": "registry:ask-ravikanth",
+      "url": "/ask"
+    },
+    {
+      "id": "registry:evidence-graph-model",
+      "url": "/patterns/evidence-driven-rca"
+    },
+    {
+      "id": "registry:operational-intelligence-canonical-doctrine",
+      "url": "/wiki/operational-intelligence-canonical-doctrine"
+    },
+    {
+      "id": "registry:operational-intelligence-evidence-pack",
+      "url": "/wiki/operational-intelligence-evidence-pack"
+    },
+    {
+      "id": "registry:operational-intelligence-framework",
+      "url": "/framework"
+    },
+    {
+      "id": "registry:operational-intelligence-publication-pack",
+      "url": "/wiki/operational-intelligence-publication-pack"
+    },
+    {
+      "id": "registry:operational-intelligence-reference-architecture",
+      "url": "/wiki/operational-intelligence-reference-architecture"
+    },
+    {
+      "id": "registry:operations-room",
+      "url": "/investigation-room"
+    },
+    {
+      "id": "registry:professional-background",
+      "url": "/background"
+    },
+    {
+      "id": "registry:ravikanth-seri-work-index",
+      "url": "/work"
+    },
+    {
+      "id": "registry:reasonops",
+      "url": "/products/reasonops"
+    },
+    {
+      "id": "registry:replay-seed-model",
+      "url": "/wiki/evaluation-and-replay"
+    },
+    {
+      "id": "wiki:evaluation-and-replay",
+      "url": "/wiki/evaluation-and-replay"
+    },
+    {
+      "id": "wiki:evidence-before-conclusions",
+      "url": "/wiki/evidence-before-conclusions"
+    },
+    {
+      "id": "wiki:operational-intelligence-canonical-doctrine",
+      "url": "/wiki/operational-intelligence-canonical-doctrine"
+    },
+    {
+      "id": "wiki:operational-intelligence-evidence-pack",
+      "url": "/wiki/operational-intelligence-evidence-pack"
+    },
+    {
+      "id": "wiki:operational-intelligence-publication-pack",
+      "url": "/wiki/operational-intelligence-publication-pack"
+    },
+    {
+      "id": "wiki:operational-intelligence-reference-architecture",
+      "url": "/wiki/operational-intelligence-reference-architecture"
+    },
+    {
+      "id": "wiki:operational-memory",
+      "url": "/wiki/operational-memory"
+    },
+    {
+      "id": "wiki:shared-context-for-enterprise-agents",
+      "url": "/wiki/shared-context-for-enterprise-agents"
+    },
+    {
+      "id": "wiki:transaction-journeys",
+      "url": "/wiki/transaction-journeys"
+    }
+  ],
+  "sitemapUrls": [
+    "https://seri-ai.vercel.app",
+    "https://seri-ai.vercel.app/architecture-lab",
+    "https://seri-ai.vercel.app/ask",
+    "https://seri-ai.vercel.app/background",
+    "https://seri-ai.vercel.app/contact",
+    "https://seri-ai.vercel.app/downloads/oi-room-001-printable-walkthrough.pdf",
+    "https://seri-ai.vercel.app/downloads/operational-intelligence-evidence-pack.pdf",
+    "https://seri-ai.vercel.app/downloads/operational-intelligence-executive-summary.pdf",
+    "https://seri-ai.vercel.app/downloads/operational-intelligence-glossary-card.pdf",
+    "https://seri-ai.vercel.app/downloads/operational-intelligence-publication-pack.pdf",
+    "https://seri-ai.vercel.app/framework",
+    "https://seri-ai.vercel.app/ideas",
+    "https://seri-ai.vercel.app/ideas/agentic-incident-investigation",
+    "https://seri-ai.vercel.app/ideas/agentic-systems-need-operating-models",
+    "https://seri-ai.vercel.app/ideas/ai-evaluation-is-operational-risk-management",
+    "https://seri-ai.vercel.app/ideas/batch-intelligence",
+    "https://seri-ai.vercel.app/ideas/causal-graphs-earned-through-investigation",
+    "https://seri-ai.vercel.app/ideas/evaluating-ai-for-operational-work",
+    "https://seri-ai.vercel.app/ideas/incident-investigation-as-a-product-experience",
+    "https://seri-ai.vercel.app/ideas/knowledge-graphs-as-operational-memory",
+    "https://seri-ai.vercel.app/ideas/oi-room-001-control-comparison",
+    "https://seri-ai.vercel.app/ideas/operational-intelligence-is-the-new-control-plane",
+    "https://seri-ai.vercel.app/ideas/the-operational-intelligence-stack",
+    "https://seri-ai.vercel.app/ideas/transaction-intelligence-for-complex-enterprises",
+    "https://seri-ai.vercel.app/ideas/why-dashboards-are-not-intelligence",
+    "https://seri-ai.vercel.app/investigation-room",
+    "https://seri-ai.vercel.app/library",
+    "https://seri-ai.vercel.app/now",
+    "https://seri-ai.vercel.app/operational-intelligence-reference-architecture-v1.md",
+    "https://seri-ai.vercel.app/patterns",
+    "https://seri-ai.vercel.app/patterns/agentic-incident-investigation",
+    "https://seri-ai.vercel.app/patterns/change-impact-reasoning",
+    "https://seri-ai.vercel.app/patterns/confidence-calibrated-rca",
+    "https://seri-ai.vercel.app/patterns/evaluation-and-replay",
+    "https://seri-ai.vercel.app/patterns/evidence-driven-rca",
+    "https://seri-ai.vercel.app/patterns/human-in-the-loop-operational-ai",
+    "https://seri-ai.vercel.app/patterns/operational-memory",
+    "https://seri-ai.vercel.app/patterns/shared-context-for-enterprise-agents",
+    "https://seri-ai.vercel.app/patterns/topology-aware-reasoning",
+    "https://seri-ai.vercel.app/patterns/transaction-journey-reconstruction",
+    "https://seri-ai.vercel.app/principles",
+    "https://seri-ai.vercel.app/products",
+    "https://seri-ai.vercel.app/products/reasonops",
+    "https://seri-ai.vercel.app/projects",
+    "https://seri-ai.vercel.app/projects/ai-evaluation-workbench",
+    "https://seri-ai.vercel.app/projects/ai-incident-investigation-simulator",
+    "https://seri-ai.vercel.app/projects/codebase-memory",
+    "https://seri-ai.vercel.app/projects/operational-intelligence-copilot",
+    "https://seri-ai.vercel.app/projects/transaction-graph-explorer",
+    "https://seri-ai.vercel.app/publication-pack/decision-packet-example.md",
+    "https://seri-ai.vercel.app/publication-pack/oi-room-001-printable-walkthrough.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-comparison-tables.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-conformance-profile.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-diagrams.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-evidence-pack.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-executive-summary.md",
+    "https://seri-ai.vercel.app/publication-pack/operational-intelligence-glossary-card.md",
+    "https://seri-ai.vercel.app/resume",
+    "https://seri-ai.vercel.app/robots.txt",
+    "https://seri-ai.vercel.app/rss.xml",
+    "https://seri-ai.vercel.app/sitemap.xml",
+    "https://seri-ai.vercel.app/wiki",
+    "https://seri-ai.vercel.app/wiki/evaluation-and-replay",
+    "https://seri-ai.vercel.app/wiki/evidence-before-conclusions",
+    "https://seri-ai.vercel.app/wiki/operational-intelligence-canonical-doctrine",
+    "https://seri-ai.vercel.app/wiki/operational-intelligence-evidence-pack",
+    "https://seri-ai.vercel.app/wiki/operational-intelligence-publication-pack",
+    "https://seri-ai.vercel.app/wiki/operational-intelligence-reference-architecture",
+    "https://seri-ai.vercel.app/wiki/operational-memory",
+    "https://seri-ai.vercel.app/wiki/shared-context-for-enterprise-agents",
+    "https://seri-ai.vercel.app/wiki/transaction-journeys",
+    "https://seri-ai.vercel.app/work"
+  ],
+  "rss": {
+    "cap": 50,
+    "items": [
+      {
+        "guid": "https://seri-ai.vercel.app/ideas/causal-graphs-earned-through-investigation",
+        "link": "https://seri-ai.vercel.app/ideas/causal-graphs-earned-through-investigation",
+        "title": "A Causal Graph Earned Through Investigation"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/operational-memory",
+        "link": "https://seri-ai.vercel.app/wiki/operational-memory",
+        "title": "Operational Memory"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/operational-intelligence-canonical-doctrine",
+        "link": "https://seri-ai.vercel.app/wiki/operational-intelligence-canonical-doctrine",
+        "title": "Operational Intelligence Doctrine v1.0"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/framework",
+        "link": "https://seri-ai.vercel.app/framework",
+        "title": "Operational Intelligence Framework"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/ideas/batch-intelligence",
+        "link": "https://seri-ai.vercel.app/ideas/batch-intelligence",
+        "title": "Batch Intelligence"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/library",
+        "link": "https://seri-ai.vercel.app/library",
+        "title": "Operational Intelligence Publication Spine"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/ideas/oi-room-001-control-comparison",
+        "link": "https://seri-ai.vercel.app/ideas/oi-room-001-control-comparison",
+        "title": "OI-ROOM-001 Control Comparison"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/decision-packet-example.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/decision-packet-example.md",
+        "title": "Decision Packet Example"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/oi-room-001-printable-walkthrough.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/oi-room-001-printable-walkthrough.md",
+        "title": "OI-ROOM-001 Printable Walkthrough"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-comparison-tables.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-comparison-tables.md",
+        "title": "Operational Intelligence Comparison Tables"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-conformance-profile.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-conformance-profile.md",
+        "title": "Operational Intelligence Conformance Profile"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-diagrams.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-diagrams.md",
+        "title": "Operational Intelligence Diagram Pack"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/operational-intelligence-evidence-pack",
+        "link": "https://seri-ai.vercel.app/wiki/operational-intelligence-evidence-pack",
+        "title": "Operational Intelligence Evidence Pack"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-evidence-pack.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-evidence-pack.md",
+        "title": "Operational Intelligence Evidence Pack Markdown"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-executive-summary.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-executive-summary.md",
+        "title": "Operational Intelligence Executive Summary"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-glossary-card.md",
+        "link": "https://seri-ai.vercel.app/publication-pack/operational-intelligence-glossary-card.md",
+        "title": "Operational Intelligence Glossary Card"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/operational-intelligence-publication-pack",
+        "link": "https://seri-ai.vercel.app/wiki/operational-intelligence-publication-pack",
+        "title": "Operational Intelligence Publication Pack"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/operational-intelligence-reference-architecture",
+        "link": "https://seri-ai.vercel.app/wiki/operational-intelligence-reference-architecture",
+        "title": "Operational Intelligence Reference Architecture v1.0"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/operational-intelligence-reference-architecture-v1.md",
+        "link": "https://seri-ai.vercel.app/operational-intelligence-reference-architecture-v1.md",
+        "title": "Operational Intelligence Reference Architecture v1.0 Markdown"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/work",
+        "link": "https://seri-ai.vercel.app/work",
+        "title": "Ravikanth Seri Work Index"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/agentic-incident-investigation",
+        "link": "https://seri-ai.vercel.app/patterns/agentic-incident-investigation",
+        "title": "Agentic Incident Investigation"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/projects/ai-evaluation-workbench",
+        "link": "https://seri-ai.vercel.app/projects/ai-evaluation-workbench",
+        "title": "AI Evaluation Workbench"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#explain-used-and-ignored",
+        "link": "https://seri-ai.vercel.app/principles#explain-used-and-ignored",
+        "title": "AI should explain what it used, what it ignored, and why."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/ask",
+        "link": "https://seri-ai.vercel.app/ask",
+        "title": "Ask Ravikanth"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/change-impact-reasoning",
+        "link": "https://seri-ai.vercel.app/patterns/change-impact-reasoning",
+        "title": "Change Impact Reasoning"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/projects/codebase-memory",
+        "link": "https://seri-ai.vercel.app/projects/codebase-memory",
+        "title": "Codebase Memory"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/confidence-calibrated-rca",
+        "link": "https://seri-ai.vercel.app/patterns/confidence-calibrated-rca",
+        "title": "Confidence-Calibrated RCA"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#deterministic-workflows",
+        "link": "https://seri-ai.vercel.app/principles#deterministic-workflows",
+        "title": "Deterministic workflows matter where reliability matters."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/evaluation-and-replay",
+        "link": "https://seri-ai.vercel.app/patterns/evaluation-and-replay",
+        "title": "Evaluation and Replay"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#evaluation-control-system",
+        "link": "https://seri-ai.vercel.app/principles#evaluation-control-system",
+        "title": "Evaluation is not a feature; it is the control system."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#evidence-before-conclusions",
+        "link": "https://seri-ai.vercel.app/principles#evidence-before-conclusions",
+        "title": "Evidence before conclusions."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/evidence-driven-rca",
+        "link": "https://seri-ai.vercel.app/patterns/evidence-driven-rca",
+        "title": "Evidence Graph Model"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/human-in-the-loop-operational-ai",
+        "link": "https://seri-ai.vercel.app/patterns/human-in-the-loop-operational-ai",
+        "title": "Human-in-the-Loop Operational AI"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/projects/operational-intelligence-copilot",
+        "link": "https://seri-ai.vercel.app/projects/operational-intelligence-copilot",
+        "title": "Operational Intelligence Copilot"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/projects/ai-incident-investigation-simulator",
+        "link": "https://seri-ai.vercel.app/projects/ai-incident-investigation-simulator",
+        "title": "Operational Intelligence Operations Room"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/operational-memory",
+        "link": "https://seri-ai.vercel.app/patterns/operational-memory",
+        "title": "Operational Memory"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#operational-memory-accumulates",
+        "link": "https://seri-ai.vercel.app/principles#operational-memory-accumulates",
+        "title": "Operational memory should accumulate, not disappear."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/investigation-room",
+        "link": "https://seri-ai.vercel.app/investigation-room",
+        "title": "Operations Room"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#clarity-not-dashboards",
+        "link": "https://seri-ai.vercel.app/principles#clarity-not-dashboards",
+        "title": "Operators need clarity, not more dashboards."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/background",
+        "link": "https://seri-ai.vercel.app/background",
+        "title": "Professional Background"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/products/reasonops",
+        "link": "https://seri-ai.vercel.app/products/reasonops",
+        "title": "ReasonOps"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/wiki/evaluation-and-replay",
+        "link": "https://seri-ai.vercel.app/wiki/evaluation-and-replay",
+        "title": "Replay Seed Model"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#shared-context",
+        "link": "https://seri-ai.vercel.app/principles#shared-context",
+        "title": "Shared context beats isolated agent context."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/shared-context-for-enterprise-agents",
+        "link": "https://seri-ai.vercel.app/patterns/shared-context-for-enterprise-agents",
+        "title": "Shared Context for Enterprise Agents"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#human-decision-loop",
+        "link": "https://seri-ai.vercel.app/principles#human-decision-loop",
+        "title": "The best AI systems improve the human decision loop."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/topology-aware-reasoning",
+        "link": "https://seri-ai.vercel.app/patterns/topology-aware-reasoning",
+        "title": "Topology-Aware Reasoning"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/projects/transaction-graph-explorer",
+        "link": "https://seri-ai.vercel.app/projects/transaction-graph-explorer",
+        "title": "Transaction Graph Explorer"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/patterns/transaction-journey-reconstruction",
+        "link": "https://seri-ai.vercel.app/patterns/transaction-journey-reconstruction",
+        "title": "Transaction Journey Reconstruction"
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#transaction-journeys",
+        "link": "https://seri-ai.vercel.app/principles#transaction-journeys",
+        "title": "Transaction journeys matter more than isolated service views."
+      },
+      {
+        "guid": "https://seri-ai.vercel.app/principles#boundaries-not-just-intelligence",
+        "link": "https://seri-ai.vercel.app/principles#boundaries-not-just-intelligence",
+        "title": "Trustworthy agents need boundaries, not just intelligence."
+      }
+    ]
+  },
+  "llmsTxt": {
+    "cap": 30,
+    "entries": [
+      {
+        "title": "Operational Intelligence Doctrine v1.0",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-canonical-doctrine"
+      },
+      {
+        "title": "Operational Intelligence Reference Architecture v1.0",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-reference-architecture"
+      },
+      {
+        "title": "Operational Intelligence Publication Pack",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-publication-pack"
+      },
+      {
+        "title": "Operational Intelligence Evidence Pack",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-evidence-pack"
+      },
+      {
+        "title": "Operational Intelligence Framework",
+        "url": "https://seri-ai.vercel.app/framework"
+      },
+      {
+        "title": "Operations Room",
+        "url": "https://seri-ai.vercel.app/investigation-room"
+      },
+      {
+        "title": "Ask the public record",
+        "url": "https://seri-ai.vercel.app/ask"
+      },
+      {
+        "title": "Public Work Index",
+        "url": "https://seri-ai.vercel.app/work"
+      },
+      {
+        "title": "Interactive Resume",
+        "url": "https://seri-ai.vercel.app/resume"
+      },
+      {
+        "title": "Practitioner Review and Contact",
+        "url": "https://seri-ai.vercel.app/contact"
+      },
+      {
+        "title": "A Causal Graph Earned Through Investigation",
+        "url": "https://seri-ai.vercel.app/ideas/causal-graphs-earned-through-investigation"
+      },
+      {
+        "title": "Operational Intelligence Doctrine v1.0",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-canonical-doctrine"
+      },
+      {
+        "title": "Operational Intelligence Framework",
+        "url": "https://seri-ai.vercel.app/framework"
+      },
+      {
+        "title": "Batch Intelligence",
+        "url": "https://seri-ai.vercel.app/ideas/batch-intelligence"
+      },
+      {
+        "title": "OI-ROOM-001 Control Comparison",
+        "url": "https://seri-ai.vercel.app/ideas/oi-room-001-control-comparison"
+      },
+      {
+        "title": "Operational Intelligence Evidence Pack",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-evidence-pack"
+      },
+      {
+        "title": "Operational Intelligence Publication Pack",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-publication-pack"
+      },
+      {
+        "title": "Operational Intelligence Reference Architecture v1.0",
+        "url": "https://seri-ai.vercel.app/wiki/operational-intelligence-reference-architecture"
+      },
+      {
+        "title": "Ravikanth Seri Work Index",
+        "url": "https://seri-ai.vercel.app/work"
+      },
+      {
+        "title": "Agentic Incident Investigation",
+        "url": "https://seri-ai.vercel.app/patterns/agentic-incident-investigation"
+      },
+      {
+        "title": "Ask Ravikanth",
+        "url": "https://seri-ai.vercel.app/ask"
+      },
+      {
+        "title": "Change Impact Reasoning",
+        "url": "https://seri-ai.vercel.app/patterns/change-impact-reasoning"
+      },
+      {
+        "title": "Confidence-Calibrated RCA",
+        "url": "https://seri-ai.vercel.app/patterns/confidence-calibrated-rca"
+      },
+      {
+        "title": "Evaluation and Replay",
+        "url": "https://seri-ai.vercel.app/patterns/evaluation-and-replay"
+      },
+      {
+        "title": "Human-in-the-Loop Operational AI",
+        "url": "https://seri-ai.vercel.app/patterns/human-in-the-loop-operational-ai"
+      },
+      {
+        "title": "Operational Memory",
+        "url": "https://seri-ai.vercel.app/patterns/operational-memory"
+      },
+      {
+        "title": "Operations Room",
+        "url": "https://seri-ai.vercel.app/investigation-room"
+      },
+      {
+        "title": "Shared Context for Enterprise Agents",
+        "url": "https://seri-ai.vercel.app/patterns/shared-context-for-enterprise-agents"
+      },
+      {
+        "title": "Topology-Aware Reasoning",
+        "url": "https://seri-ai.vercel.app/patterns/topology-aware-reasoning"
+      },
+      {
+        "title": "Transaction Journey Reconstruction",
+        "url": "https://seri-ai.vercel.app/patterns/transaction-journey-reconstruction"
+      },
+      {
+        "title": "Agentic Incident Investigation Without Losing Control",
+        "url": "https://seri-ai.vercel.app/ideas/agentic-incident-investigation"
+      },
+      {
+        "title": "Agentic Systems Need Operating Models",
+        "url": "https://seri-ai.vercel.app/ideas/agentic-systems-need-operating-models"
+      },
+      {
+        "title": "AI Evaluation Is Operational Risk Management",
+        "url": "https://seri-ai.vercel.app/ideas/ai-evaluation-is-operational-risk-management"
+      },
+      {
+        "title": "Evaluating AI for Operational Work",
+        "url": "https://seri-ai.vercel.app/ideas/evaluating-ai-for-operational-work"
+      },
+      {
+        "title": "Incident Investigation as a Product Experience",
+        "url": "https://seri-ai.vercel.app/ideas/incident-investigation-as-a-product-experience"
+      },
+      {
+        "title": "Knowledge Graphs as Operational Memory",
+        "url": "https://seri-ai.vercel.app/ideas/knowledge-graphs-as-operational-memory"
+      },
+      {
+        "title": "Operational Intelligence Is the New Control Plane",
+        "url": "https://seri-ai.vercel.app/ideas/operational-intelligence-is-the-new-control-plane"
+      },
+      {
+        "title": "The Operational Intelligence Stack",
+        "url": "https://seri-ai.vercel.app/ideas/the-operational-intelligence-stack"
+      },
+      {
+        "title": "Transaction Intelligence for Complex Enterprises",
+        "url": "https://seri-ai.vercel.app/ideas/transaction-intelligence-for-complex-enterprises"
+      },
+      {
+        "title": "Why Dashboards Are Not Intelligence",
+        "url": "https://seri-ai.vercel.app/ideas/why-dashboards-are-not-intelligence"
+      }
+    ]
+  }
+}
