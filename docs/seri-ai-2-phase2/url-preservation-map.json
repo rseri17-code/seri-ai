@@ -1,0 +1,1237 @@
+{
+  "schema": "url-preservation-map/v1",
+  "base_commit": "b7a2ae1bf8c57c40582137ed3a40bba63746bc4b",
+  "generated_by": "evidence/strategy/gen-map.mjs (reads app/, next.config.ts, public/, content/, docs/research-series-reservations.json)",
+  "policy": "Phases 0 to 2 of the recommended option change zero entries in this table. Any row whose new_url is not 'unchanged' requires an explicit owner approval and a 308 from old_url.",
+  "counts": {
+    "app-route": 31,
+    "redirect": 1,
+    "article": 13,
+    "pattern": 10,
+    "product": 1,
+    "project": 4,
+    "anchor": 10,
+    "wiki": 9,
+    "public-file": 20
+  },
+  "entries": [
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/",
+      "kind": "app-route",
+      "source": "app/page.tsx",
+      "reason": "homepage; hero H1 and CTAs frozen"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/work",
+      "kind": "app-route",
+      "source": "app/work/page.tsx",
+      "reason": "primary nav"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/framework",
+      "kind": "app-route",
+      "source": "app/framework/page.tsx",
+      "reason": "primary nav; OI ten-layer framework"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/library",
+      "kind": "app-route",
+      "source": "app/library/page.tsx",
+      "reason": "primary nav, labelled Writing"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/background",
+      "kind": "app-route",
+      "source": "app/background/page.tsx",
+      "reason": "primary nav, labelled About; target of /about redirect"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/contact",
+      "kind": "app-route",
+      "source": "app/contact/page.tsx",
+      "reason": "primary nav"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ask",
+      "kind": "app-route",
+      "source": "app/ask/page.tsx",
+      "reason": "Ask control in nav"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas",
+      "kind": "app-route",
+      "source": "app/ideas/page.tsx",
+      "reason": "editorial index; RSS alternate; sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns",
+      "kind": "app-route",
+      "source": "app/patterns/page.tsx",
+      "reason": "pattern index"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/products",
+      "kind": "app-route",
+      "source": "app/products/page.tsx",
+      "reason": "product index"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects",
+      "kind": "app-route",
+      "source": "app/projects/page.tsx",
+      "reason": "project index"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects/codebase-memory",
+      "kind": "app-route",
+      "source": "app/projects/codebase-memory/page.tsx",
+      "reason": "static project page, guarded by validate-codebase-memory"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/architecture-lab",
+      "kind": "app-route",
+      "source": "app/architecture-lab/page.tsx",
+      "reason": "sitemap static route"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/investigation-room",
+      "kind": "app-route",
+      "source": "app/investigation-room/page.tsx",
+      "reason": "Operations Room signature artifact"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/simulator",
+      "kind": "app-route",
+      "source": "app/simulator/page.tsx",
+      "reason": "Operations Room simulator; not in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/resume",
+      "kind": "app-route",
+      "source": "app/resume/page.tsx",
+      "reason": "resume; llms.txt reference"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/now",
+      "kind": "app-route",
+      "source": "app/now/page.tsx",
+      "reason": "sitemap static route"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles",
+      "kind": "app-route",
+      "source": "app/principles/page.tsx",
+      "reason": "principle anchors live here"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki",
+      "kind": "app-route",
+      "source": "app/wiki/page.tsx",
+      "reason": "wiki index"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/brief",
+      "kind": "app-route",
+      "source": "app/brief/page.tsx",
+      "reason": "not in sitemap or nav"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/search",
+      "kind": "app-route",
+      "source": "app/search/page.tsx",
+      "reason": "not in sitemap or nav"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 401,
+      "old_url": "/admin",
+      "kind": "app-route",
+      "source": "app/admin/page.tsx",
+      "reason": "proxy.ts Basic auth; 401 without ADMIN_TOKEN"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/rss.xml",
+      "kind": "app-route",
+      "source": "app/rss.xml/route.ts",
+      "reason": "feed; autodiscovery link on /ideas"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/llms.txt",
+      "kind": "app-route",
+      "source": "app/llms.txt/route.ts",
+      "reason": "machine-readable entry; force-static"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/robots.txt",
+      "kind": "app-route",
+      "source": "app/robots.ts",
+      "reason": "disallows /api only"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/sitemap.xml",
+      "kind": "app-route",
+      "source": "app/sitemap.ts",
+      "reason": "built from publishing index"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/opengraph-image",
+      "kind": "app-route",
+      "source": "app/opengraph-image.tsx",
+      "reason": "root social image reused by article metadata"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 405,
+      "old_url": "/api/ask",
+      "kind": "app-route",
+      "source": "app/api/ask/route.ts",
+      "reason": "Ask endpoint; POST only, GET returns 405"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 405,
+      "old_url": "/api/contact",
+      "kind": "app-route",
+      "source": "app/api/contact/route.ts",
+      "reason": "POST only, GET returns 405"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 405,
+      "old_url": "/api/subscribe",
+      "kind": "app-route",
+      "source": "app/api/subscribe/route.ts",
+      "reason": "POST only, GET returns 405"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 405,
+      "old_url": "/api/ingest",
+      "kind": "app-route",
+      "source": "app/api/ingest/route.ts",
+      "reason": "vector ingestion; authorized only"
+    },
+    {
+      "new_url": "/background",
+      "status": 308,
+      "old_url": "/about",
+      "kind": "redirect",
+      "source": "next.config.ts",
+      "reason": "permanent redirect in redirects(); frozen About destination"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/causal-graphs-earned-through-investigation",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:causal-graphs-earned-through-investigation",
+      "canonical": "/ideas/causal-graphs-earned-through-investigation",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/operational-intelligence-is-the-new-control-plane",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:operational-intelligence-is-the-new-control-plane",
+      "canonical": "/ideas/operational-intelligence-is-the-new-control-plane",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/agentic-incident-investigation",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:agentic-incident-investigation",
+      "canonical": "/ideas/agentic-incident-investigation",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/transaction-intelligence-for-complex-enterprises",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:transaction-intelligence-for-complex-enterprises",
+      "canonical": "/ideas/transaction-intelligence-for-complex-enterprises",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/evaluating-ai-for-operational-work",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:evaluating-ai-for-operational-work",
+      "canonical": "/ideas/evaluating-ai-for-operational-work",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/the-operational-intelligence-stack",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:the-operational-intelligence-stack",
+      "canonical": "/ideas/the-operational-intelligence-stack",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/why-dashboards-are-not-intelligence",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:why-dashboards-are-not-intelligence",
+      "canonical": "/ideas/why-dashboards-are-not-intelligence",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/incident-investigation-as-a-product-experience",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:incident-investigation-as-a-product-experience",
+      "canonical": "/ideas/incident-investigation-as-a-product-experience",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/knowledge-graphs-as-operational-memory",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:knowledge-graphs-as-operational-memory",
+      "canonical": "/ideas/knowledge-graphs-as-operational-memory",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/ai-evaluation-is-operational-risk-management",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:ai-evaluation-is-operational-risk-management",
+      "canonical": "/ideas/ai-evaluation-is-operational-risk-management",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/agentic-systems-need-operating-models",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:agentic-systems-need-operating-models",
+      "canonical": "/ideas/agentic-systems-need-operating-models",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/oi-room-001-control-comparison",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:oi-room-001-control-comparison",
+      "canonical": "/ideas/oi-room-001-control-comparison",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/ideas/batch-intelligence",
+      "kind": "article",
+      "source": "content/articles.json",
+      "content_id": "article:batch-intelligence",
+      "canonical": "/ideas/batch-intelligence",
+      "reason": "published article; id article:<slug> feeds graph, RSS, sitemap, Ask"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/evidence-driven-rca",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:evidence-driven-rca",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/transaction-journey-reconstruction",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:transaction-journey-reconstruction",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/agentic-incident-investigation",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:agentic-incident-investigation",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/operational-memory",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:operational-memory",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/evaluation-and-replay",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:evaluation-and-replay",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/topology-aware-reasoning",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:topology-aware-reasoning",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/shared-context-for-enterprise-agents",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:shared-context-for-enterprise-agents",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/human-in-the-loop-operational-ai",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:human-in-the-loop-operational-ai",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/confidence-calibrated-rca",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:confidence-calibrated-rca",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/patterns/change-impact-reasoning",
+      "kind": "pattern",
+      "source": "content/patterns.json",
+      "content_id": "pattern:change-impact-reasoning",
+      "reason": "published pattern"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/products/reasonops",
+      "kind": "product",
+      "source": "content/products.json",
+      "content_id": "product:reasonops",
+      "reason": "ReasonOps product expression"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects/ai-incident-investigation-simulator",
+      "kind": "project",
+      "source": "content/projects.json",
+      "content_id": "project:ai-incident-investigation-simulator",
+      "reason": "published project"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects/operational-intelligence-copilot",
+      "kind": "project",
+      "source": "content/projects.json",
+      "content_id": "project:operational-intelligence-copilot",
+      "reason": "published project"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects/transaction-graph-explorer",
+      "kind": "project",
+      "source": "content/projects.json",
+      "content_id": "project:transaction-graph-explorer",
+      "reason": "published project"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/projects/ai-evaluation-workbench",
+      "kind": "project",
+      "source": "content/projects.json",
+      "content_id": "project:ai-evaluation-workbench",
+      "reason": "published project"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#evidence-before-conclusions",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:evidence-before-conclusions",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#operational-memory-accumulates",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:operational-memory-accumulates",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#deterministic-workflows",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:deterministic-workflows",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#shared-context",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:shared-context",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#explain-used-and-ignored",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:explain-used-and-ignored",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#evaluation-control-system",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:evaluation-control-system",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#clarity-not-dashboards",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:clarity-not-dashboards",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#transaction-journeys",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:transaction-journeys",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#boundaries-not-just-intelligence",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:boundaries-not-just-intelligence",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/principles#human-decision-loop",
+      "kind": "anchor",
+      "source": "content/principles.json",
+      "content_id": "principle:human-decision-loop",
+      "reason": "fragment anchor, graph node URL"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/evaluation-and-replay",
+      "kind": "wiki",
+      "source": "content/wiki/evaluation-and-replay.mdx",
+      "content_id": "wiki:evaluation-and-replay",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/evidence-before-conclusions",
+      "kind": "wiki",
+      "source": "content/wiki/evidence-before-conclusions.mdx",
+      "content_id": "wiki:evidence-before-conclusions",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/operational-intelligence-canonical-doctrine",
+      "kind": "wiki",
+      "source": "content/wiki/operational-intelligence-canonical-doctrine.mdx",
+      "content_id": "wiki:operational-intelligence-canonical-doctrine",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/operational-intelligence-evidence-pack",
+      "kind": "wiki",
+      "source": "content/wiki/operational-intelligence-evidence-pack.mdx",
+      "content_id": "wiki:operational-intelligence-evidence-pack",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/operational-intelligence-publication-pack",
+      "kind": "wiki",
+      "source": "content/wiki/operational-intelligence-publication-pack.mdx",
+      "content_id": "wiki:operational-intelligence-publication-pack",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/operational-intelligence-reference-architecture",
+      "kind": "wiki",
+      "source": "content/wiki/operational-intelligence-reference-architecture.mdx",
+      "content_id": "wiki:operational-intelligence-reference-architecture",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/operational-memory",
+      "kind": "wiki",
+      "source": "content/wiki/operational-memory.mdx",
+      "content_id": "wiki:operational-memory",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/shared-context-for-enterprise-agents",
+      "kind": "wiki",
+      "source": "content/wiki/shared-context-for-enterprise-agents.mdx",
+      "content_id": "wiki:shared-context-for-enterprise-agents",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/wiki/transaction-journeys",
+      "kind": "wiki",
+      "source": "content/wiki/transaction-journeys.mdx",
+      "content_id": "wiki:transaction-journeys",
+      "reason": "published wiki note"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/operational-intelligence-reference-architecture-v1.md",
+      "kind": "public-file",
+      "source": "public/operational-intelligence-reference-architecture-v1.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-diagrams.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-diagrams.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-comparison-tables.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-comparison-tables.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/decision-packet-example.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/decision-packet-example.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/oi-room-001-printable-walkthrough.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/oi-room-001-printable-walkthrough.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-executive-summary.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-executive-summary.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-glossary-card.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-glossary-card.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-evidence-pack.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-evidence-pack.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/publication-pack/operational-intelligence-conformance-profile.md",
+      "kind": "public-file",
+      "source": "public/publication-pack/operational-intelligence-conformance-profile.md",
+      "reason": "shareable reference asset in sitemap and corpus"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/downloads/operational-intelligence-executive-summary.pdf",
+      "kind": "public-file",
+      "source": "public/downloads/operational-intelligence-executive-summary.pdf",
+      "reason": "shareable download in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/downloads/operational-intelligence-glossary-card.pdf",
+      "kind": "public-file",
+      "source": "public/downloads/operational-intelligence-glossary-card.pdf",
+      "reason": "shareable download in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/downloads/oi-room-001-printable-walkthrough.pdf",
+      "kind": "public-file",
+      "source": "public/downloads/oi-room-001-printable-walkthrough.pdf",
+      "reason": "shareable download in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/downloads/operational-intelligence-publication-pack.pdf",
+      "kind": "public-file",
+      "source": "public/downloads/operational-intelligence-publication-pack.pdf",
+      "reason": "shareable download in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/downloads/operational-intelligence-evidence-pack.pdf",
+      "kind": "public-file",
+      "source": "public/downloads/operational-intelligence-evidence-pack.pdf",
+      "reason": "shareable download in sitemap"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/favicon.ico",
+      "kind": "public-file",
+      "source": "public/favicon.ico",
+      "reason": "static asset"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/favicon.svg",
+      "kind": "public-file",
+      "source": "public/favicon.svg",
+      "reason": "static asset"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/eval-report.json",
+      "kind": "public-file",
+      "source": "public/eval-report.json",
+      "reason": "static asset"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/fonts/editorial/ibm-plex-mono-latin.woff2",
+      "kind": "public-file",
+      "source": "public/fonts/editorial/ibm-plex-mono-latin.woff2",
+      "reason": "same-origin editorial font; CSP font-src 'self'"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/fonts/editorial/inter-latin.woff2",
+      "kind": "public-file",
+      "source": "public/fonts/editorial/inter-latin.woff2",
+      "reason": "same-origin editorial font; CSP font-src 'self'"
+    },
+    {
+      "new_url": "unchanged",
+      "status": 200,
+      "old_url": "/fonts/editorial/source-serif-4-latin.woff2",
+      "kind": "public-file",
+      "source": "public/fonts/editorial/source-serif-4-latin.woff2",
+      "reason": "same-origin editorial font; CSP font-src 'self'"
+    }
+  ],
+  "content_ids": [
+    {
+      "content_id": "article:causal-graphs-earned-through-investigation",
+      "url": "/ideas/causal-graphs-earned-through-investigation",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:operational-intelligence-is-the-new-control-plane",
+      "url": "/ideas/operational-intelligence-is-the-new-control-plane",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:agentic-incident-investigation",
+      "url": "/ideas/agentic-incident-investigation",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:transaction-intelligence-for-complex-enterprises",
+      "url": "/ideas/transaction-intelligence-for-complex-enterprises",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:evaluating-ai-for-operational-work",
+      "url": "/ideas/evaluating-ai-for-operational-work",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:the-operational-intelligence-stack",
+      "url": "/ideas/the-operational-intelligence-stack",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:why-dashboards-are-not-intelligence",
+      "url": "/ideas/why-dashboards-are-not-intelligence",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:incident-investigation-as-a-product-experience",
+      "url": "/ideas/incident-investigation-as-a-product-experience",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:knowledge-graphs-as-operational-memory",
+      "url": "/ideas/knowledge-graphs-as-operational-memory",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:ai-evaluation-is-operational-risk-management",
+      "url": "/ideas/ai-evaluation-is-operational-risk-management",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:agentic-systems-need-operating-models",
+      "url": "/ideas/agentic-systems-need-operating-models",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:oi-room-001-control-comparison",
+      "url": "/ideas/oi-room-001-control-comparison",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "article:batch-intelligence",
+      "url": "/ideas/batch-intelligence",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:evidence-driven-rca",
+      "url": "/patterns/evidence-driven-rca",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:transaction-journey-reconstruction",
+      "url": "/patterns/transaction-journey-reconstruction",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:agentic-incident-investigation",
+      "url": "/patterns/agentic-incident-investigation",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:operational-memory",
+      "url": "/patterns/operational-memory",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:evaluation-and-replay",
+      "url": "/patterns/evaluation-and-replay",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:topology-aware-reasoning",
+      "url": "/patterns/topology-aware-reasoning",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:shared-context-for-enterprise-agents",
+      "url": "/patterns/shared-context-for-enterprise-agents",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:human-in-the-loop-operational-ai",
+      "url": "/patterns/human-in-the-loop-operational-ai",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:confidence-calibrated-rca",
+      "url": "/patterns/confidence-calibrated-rca",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "pattern:change-impact-reasoning",
+      "url": "/patterns/change-impact-reasoning",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "product:reasonops",
+      "url": "/products/reasonops",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "project:ai-incident-investigation-simulator",
+      "url": "/projects/ai-incident-investigation-simulator",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "project:operational-intelligence-copilot",
+      "url": "/projects/operational-intelligence-copilot",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "project:transaction-graph-explorer",
+      "url": "/projects/transaction-graph-explorer",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "project:ai-evaluation-workbench",
+      "url": "/projects/ai-evaluation-workbench",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:evidence-before-conclusions",
+      "url": "/principles#evidence-before-conclusions",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:operational-memory-accumulates",
+      "url": "/principles#operational-memory-accumulates",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:deterministic-workflows",
+      "url": "/principles#deterministic-workflows",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:shared-context",
+      "url": "/principles#shared-context",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:explain-used-and-ignored",
+      "url": "/principles#explain-used-and-ignored",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:evaluation-control-system",
+      "url": "/principles#evaluation-control-system",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:clarity-not-dashboards",
+      "url": "/principles#clarity-not-dashboards",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:transaction-journeys",
+      "url": "/principles#transaction-journeys",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:boundaries-not-just-intelligence",
+      "url": "/principles#boundaries-not-just-intelligence",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "principle:human-decision-loop",
+      "url": "/principles#human-decision-loop",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:evaluation-and-replay",
+      "url": "/wiki/evaluation-and-replay",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:evidence-before-conclusions",
+      "url": "/wiki/evidence-before-conclusions",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:operational-intelligence-canonical-doctrine",
+      "url": "/wiki/operational-intelligence-canonical-doctrine",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:operational-intelligence-evidence-pack",
+      "url": "/wiki/operational-intelligence-evidence-pack",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:operational-intelligence-publication-pack",
+      "url": "/wiki/operational-intelligence-publication-pack",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:operational-intelligence-reference-architecture",
+      "url": "/wiki/operational-intelligence-reference-architecture",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:operational-memory",
+      "url": "/wiki/operational-memory",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:shared-context-for-enterprise-agents",
+      "url": "/wiki/shared-context-for-enterprise-agents",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "wiki:transaction-journeys",
+      "url": "/wiki/transaction-journeys",
+      "status": "unchanged",
+      "reason": "published id; never renumber or rename"
+    },
+    {
+      "content_id": "registry:operational-intelligence-canonical-doctrine",
+      "url": "/wiki/operational-intelligence-canonical-doctrine",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:operational-intelligence-reference-architecture",
+      "url": "/wiki/operational-intelligence-reference-architecture",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:operational-intelligence-publication-pack",
+      "url": "/wiki/operational-intelligence-publication-pack",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:operational-intelligence-evidence-pack",
+      "url": "/wiki/operational-intelligence-evidence-pack",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:operational-intelligence-framework",
+      "url": "/framework",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:reasonops",
+      "url": "/products/reasonops",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:operations-room",
+      "url": "/investigation-room",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:ask-ravikanth",
+      "url": "/ask",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:ravikanth-seri-work-index",
+      "url": "/work",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:professional-background",
+      "url": "/background",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:evidence-graph-model",
+      "url": "/patterns/evidence-driven-rca",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    },
+    {
+      "content_id": "registry:replay-seed-model",
+      "url": "/wiki/evaluation-and-replay",
+      "status": "unchanged",
+      "reason": "content-registry.json entry"
+    }
+  ],
+  "must_remain_absent": [
+    {
+      "reservation_id": "ai-001",
+      "series_id": "architecting-intelligence",
+      "title": "The Architecture of Understanding",
+      "rule": "no route, no article, no graph node, no RSS, sitemap, llms.txt or Ask source until owner approves the article; reservation JSON carries no slug, so no URL can be derived from the repo",
+      "status": 404
+    }
+  ],
+  "proposed_new_urls": []
+}
