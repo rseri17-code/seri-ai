@@ -85,29 +85,6 @@
   text-wrap: pretty;
 }
 
-.architecting-hero-context {
-  max-width: 63ch;
-  color: var(--masthead-muted);
-}
-
-.architecting-hero-context :is(.home-intro, .home-proof, .text-slate-200) {
-  color: var(--masthead-muted);
-}
-
-.architecting-hero-context .home-proof { border-color: var(--editorial-teal); }
-
-.architecting-hero-context a {
-  color: var(--masthead-accent);
-  text-decoration-color: currentColor;
-}
-
-.architecting-copy :is(.architecting-eyebrow, .font-mono) {
-  color: var(--masthead-accent);
-  font: 400 0.75rem / 1.5 var(--editorial-mono);
-  letter-spacing: 0.085em;
-  text-transform: uppercase;
-}
-
 .architecting-cta {
   display: flex;
   flex-wrap: wrap;
@@ -118,7 +95,7 @@
 .architecting-opening :is(a.architecting-cta, .architecting-cta a) {
   display: inline-flex;
   width: fit-content;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   gap: 0.5rem;
   color: var(--masthead-accent);
