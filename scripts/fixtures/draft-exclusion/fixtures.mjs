@@ -50,6 +50,16 @@ export const nonPublicArticles = [
   article("published-synthetic-top", { synthetic: true }, { lifecycle: "published" }),
   article("research-no-lifecycle", {}, {}),
   article("bogus-lifecycle", {}, { lifecycle: "Published" }),
+  article("conflict-top-published", { lifecycle: "published" }, { lifecycle: "draft" }),
+  article("conflict-research-published", { lifecycle: "draft" }, { lifecycle: "published" }),
+  article("null-top-lifecycle", { lifecycle: null }, { lifecycle: "published" }),
+  article("null-research-lifecycle", { lifecycle: "published" }, { lifecycle: null }),
+  article("malformed-research", { lifecycle: "published", research: [] }),
+  (() => {
+    const a = article("legacy-null-lifecycle", { lifecycle: null });
+    delete a.record.research;
+    return a;
+  })(),
   (() => {
     const a = article("legacy-shape-draft", { lifecycle: "draft" });
     delete a.record.research;

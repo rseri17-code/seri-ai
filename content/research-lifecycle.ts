@@ -32,19 +32,27 @@ export function isPublicLifecycle(value: unknown) {
 /**
  * Single admission rule for article records.
  * - synthetic === true is never public, whatever the lifecycle says.
- * - An explicit lifecycle (article or research level) must be an allow-listed state.
+ * - Every explicit lifecycle (article or research level) must be an allow-listed state.
  * - A record with a research object and no lifecycle is not public (fail closed).
  * - A legacy article with neither keeps its pre-taxonomy behaviour (public).
  */
 export function isPublicArticle(article: unknown) {
-  if (typeof article !== "object" || article === null) return false;
+  if (typeof article !== "object" || article === null || Array.isArray(article)) return false;
   const record = article as Lifecycled & { research?: unknown };
   const research = record.research;
-  const researchRecord = typeof research === "object" && research !== null ? (research as Lifecycled) : undefined;
+  const hasResearch = "research" in record;
+  const researchRecord = typeof research === "object" && research !== null && !Array.isArray(research)
+    ? research as Lifecycled
+    : undefined;
+  if (hasResearch && !researchRecord) return false;
   if (record.synthetic === true || researchRecord?.synthetic === true) return false;
-  const explicit = record.lifecycle ?? researchRecord?.lifecycle;
-  if (explicit !== undefined) return isPublicLifecycle(explicit);
-  return research === undefined;
+
+  const hasArticleLifecycle = "lifecycle" in record;
+  const hasResearchLifecycle = researchRecord !== undefined && "lifecycle" in researchRecord;
+  if (hasArticleLifecycle && !isPublicLifecycle(record.lifecycle)) return false;
+  if (hasResearchLifecycle && !isPublicLifecycle(researchRecord.lifecycle)) return false;
+
+  return hasArticleLifecycle || hasResearchLifecycle || !hasResearch;
 }
 
 /** Domains that may appear publicly: established ones, plus any a public article references. */
