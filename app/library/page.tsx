@@ -180,7 +180,7 @@ export default function LibraryPage() {
       </Section>
 
       <Section eyebrow="Canonical reading path" title="Read the work in the order a serious reviewer should inspect it.">
-        <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="grid gap-3">
             {canonicalReadingPath.map(([href, title, description], index) => (
               <Link key={href} href={href}>
