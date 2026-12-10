@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
+import * as z from "zod";
 import { classifyAskQuestion, inferFollowUpChips, inferFrameworkLayers, inferRelatedArtifacts } from "@/lib/ai";
 import { generateRaviAnswer, type AskAnswerMode } from "@/lib/ask-answer";
 import { resolveAskLlmProvider } from "@/lib/ask-llm";
