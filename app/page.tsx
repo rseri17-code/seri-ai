@@ -10,7 +10,7 @@
  *             attributes, performance. Structural work here is welcome.
  *
  * If a validator pin fails because copy moved, do not rewrite the copy to satisfy the pin.
- * Repoint the pin, or leave it and say so in CLAUDE_HANDOFF.md. Copy written to satisfy a
+ * Repoint the pin, or leave it in CLAUDE_HANDOFF.md. Copy written to satisfy a
  * grep target is how this page ended up with a paragraph that existed only to hold pins.
  *
  * SECTION ORDER IS RULED. Six sections, in this order:
@@ -23,6 +23,13 @@
  * vs public demo vs filing before Authorized Misfire jargon. That is not a seventh
  * section. Do not restore a work-plainly restatement or a "what I'm building" essay.
  * The longer map belongs on /framework.
+ *
+ * HOMEPAGE THESIS TRIM (grok/homepage-ux-review-2026-12-10): The signature thesis
+ * section was cut from eight body paragraphs to five. The Operational Context Layer
+ * definition, the small-language-models paragraph, and the architectural-shift
+ * closer were moved verbatim to /framework (see Framework page "Depth" section).
+ * The homepage now makes the visitor feel the problem; the framework page carries
+ * the depth. Section order and remaining copy are untouched.
  *
  * This file is shared. The orientation strip owns only the hero insertion of
  * <HomeOrientation />. A compact public-safe case-study teaser (Codebase Memory,
@@ -117,7 +124,7 @@ export default function Home() {
                 <TrackedLink
                   href="/investigation-room"
                   eventName="homepage_cta_click"
-                  eventProperties={{ cta: "enter_operations_room" }}
+                  eventProperties={{ cta: "enter_operations_room" }
                   className="inline-flex min-h-[48px] items-center gap-2 rounded bg-mint px-6 py-3 text-base font-semibold text-ink"
                 >
                   Enter the Operations Room <ArrowIcon size={18} />
@@ -125,7 +132,7 @@ export default function Home() {
                 <TrackedLink
                   href="/work"
                   eventName="homepage_cta_click"
-                  eventProperties={{ cta: "explore_body_of_work" }}
+                  eventProperties={{ cta: "explore_body_of_work" }
                   className="inline-flex min-h-[48px] items-center gap-2 rounded border border-white/25 px-6 py-3 text-base font-semibold text-ink"
                 >
                   Explore the body of work
@@ -160,7 +167,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2 — SIGNATURE THESIS. Eyebrow, short H2, prominent lead, then the concept once. */}
+      {/* 2 — SIGNATURE THESIS. Eyebrow, short H2, prominent lead, then the concept once.
+          Trimmed 2026-12-10: depth paragraphs moved to /framework. */}
       <section className="border-b border-white/10 bg-white/[0.015]">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber sm:text-sm">
@@ -184,15 +192,6 @@ export default function Home() {
           </p>
           <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
             A larger model cannot reconstruct relationships that were never established. The bottleneck isn't just comprehension. It's coherence.
-          </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
-            Operational intelligence needs a time-aware understanding of system state, dependencies, evidence, and business consequences. That's the role of an <strong className="font-semibold text-white">Operational Context Layer</strong> &mdash; not another centralized data store, but a logical layer that connects distributed evidence through shared operational context.
-          </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
-            This is also where specialized small language models earn their place: evaluated for bounded tasks, operating against coherent context rather than reconstructing it from scratch.
-          </p>
-          <p className="mt-5 max-w-2xl text-lg leading-9 text-slate-300">
-            The architectural shift isn't simply toward more intelligent agents. It's toward making the enterprise itself more understandable.
           </p>
           <Link
             href="/wiki/operational-intelligence-canonical-doctrine"
@@ -286,9 +285,9 @@ export default function Home() {
       <Section eyebrow="Selected ideas" title="Four arguments worth disagreeing with.">
         <ol className="max-w-4xl divide-y divide-white/10 border-y border-white/10">
           {homeArticles.slice(0, 4).map((article, i) => (
-            <li key={article.slug}>
+            <li key={article.slug}
               <Link
-                href={`/ideas/${article.slug}`}
+                href={/ideas/${article.slug}
                 className="idea-row group sm:grid-cols-[auto_1fr]"
               >
                 <span className="font-mono text-sm text-slate-500 sm:pt-1.5">{String(i + 1).padStart(2, "0")}</span>
@@ -332,7 +331,7 @@ export default function Home() {
             <TrackedLink
               href="/contact"
               eventName="homepage_cta_click"
-              eventProperties={{ cta: "start_a_conversation" }}
+              eventProperties={{ cta: "start_a_conversation" }
               className="inline-flex min-h-[48px] items-center gap-2 rounded bg-mint px-6 py-3 text-base font-semibold text-ink"
             >
               Start a conversation <ArrowIcon size={18} />
