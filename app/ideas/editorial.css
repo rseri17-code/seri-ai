@@ -1,0 +1,204 @@
+.editorial-surface {
+  min-height: calc(100vh - 4.75rem);
+  background: var(--editorial-paper);
+  color: var(--editorial-ink);
+  color-scheme: light;
+  font-family: var(--editorial-body);
+}
+
+.editorial-shell {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6.5rem) clamp(1.25rem, 5vw, 4rem);
+}
+
+.editorial-surface a:focus-visible {
+  outline-color: var(--editorial-teal);
+}
+
+.editorial-surface a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  scroll-margin-block-start: 6rem;
+}
+
+.editorial-surface a:hover {
+  color: var(--editorial-link);
+  text-decoration-line: underline;
+}
+
+.editorial-title {
+  max-width: 22ch;
+  font-family: var(--editorial-heading);
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.editorial-label {
+  color: var(--editorial-link);
+  font-family: var(--editorial-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.editorial-kicker {
+  margin-block-end: 1.25rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.editorial-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  color: var(--editorial-muted);
+  font-family: var(--editorial-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.editorial-dek {
+  max-width: 58ch;
+  color: var(--editorial-muted);
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  line-height: 1.65;
+}
+
+.editorial-index {
+  margin-block-start: clamp(2.75rem, 6vw, 5rem);
+  border-block-start: 2px solid var(--editorial-ink);
+}
+
+.editorial-index li {
+  border-block-end: 1px solid var(--editorial-rule);
+}
+
+.editorial-index article {
+  display: grid;
+  gap: 0.625rem 2.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.editorial-index-title,
+.editorial-section-title {
+  font-family: var(--editorial-heading);
+  font-size: clamp(1.375rem, 2.35vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.editorial-index-title a {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+.editorial-story-layout {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.editorial-byline {
+  margin-block-start: 1.75rem;
+  padding-block: 0.875rem;
+  border-block: 1px solid var(--editorial-rule);
+}
+
+.editorial-prose {
+  max-width: 68ch;
+  margin-block-start: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  line-height: 1.75;
+}
+
+.editorial-prose p + p {
+  margin-block-start: 1.3em;
+}
+
+.editorial-prose p[id] {
+  scroll-margin-block-start: 6rem;
+}
+
+.editorial-panel {
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--editorial-rule);
+}
+
+.editorial-aside > .editorial-panel:first-child {
+  margin-block-start: 0;
+}
+
+.editorial-link-list a {
+  display: inline-block;
+  min-height: 1.5rem;
+  padding-block: 0.125rem;
+  color: var(--editorial-link);
+  text-decoration-line: underline;
+}
+
+.editorial-figure {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 2rem;
+}
+
+.editorial-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.editorial-figure figcaption {
+  color: var(--editorial-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.editorial-story-nav a {
+  display: block;
+  min-height: 1.5rem;
+  padding-block: 0.75rem;
+  color: var(--editorial-link);
+  text-decoration-line: underline;
+}
+
+@media (min-width: 48rem) {
+  .editorial-index article {
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .editorial-story-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 15rem);
+  }
+
+  .editorial-aside {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
+.editorial-rail-title {
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.editorial-rule {
+  border-color: var(--editorial-rule);
+}
+
+.editorial-muted {
+  color: var(--editorial-muted);
+}
+
+.editorial-diagram {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+}

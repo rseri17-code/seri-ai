@@ -13,42 +13,65 @@
  * Repoint the pin, or leave it and say so in CLAUDE_HANDOFF.md. Copy written to satisfy a
  * grep target is how this page ended up with a paragraph that existed only to hold pins.
  */
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Card } from "@/components/card";
 import { ReadingProgress } from "@/components/reading-tools";
 import { articles } from "@/content/site";
 import { buildPublishingIndex, getRelatedAssets } from "@/lib/publishing";
+import { CausalGraphFigure } from "../causal-graph-figure";
+
+const researchKindLabels = {
+  hypothesis: "Hypothesis",
+  "reference-architecture": "Reference architecture",
+  "validated-outcome": "Validated outcome"
+};
+
+type ArticlePageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: ArticlePageProps, parent: ResolvingMetadata): Promise<Metadata> {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
 
+  if (!article) return { title: "Ideas | seri.ai" };
+
+  const asset = buildPublishingIndex().find((item) => item.url === `/ideas/${article.slug}`);
+  const parentMetadata = await parent;
+
   return {
-    title: article ? `${article.title} | seri.ai Ideas` : "Ideas | seri.ai",
-    description: article?.dek,
-    alternates: article
-      ? {
-          canonical: `/ideas/${article.slug}`
-        }
-      : undefined,
-    openGraph: article
-      ? {
-          title: article.title,
-          description: article.dek,
-          type: "article",
-          url: `/ideas/${article.slug}`
-        }
-      : undefined
+    title: `${article.title} | seri.ai Ideas`,
+    description: article.dek,
+    authors: asset ? [{ name: asset.author }] : undefined,
+    alternates: {
+      canonical: `/ideas/${article.slug}`,
+      types: { "application/rss+xml": "/rss.xml" }
+    },
+    openGraph: {
+      title: article.title,
+      description: article.dek,
+      type: "article",
+      url: `/ideas/${article.slug}`,
+      publishedTime: asset?.date ?? article.date,
+      modifiedTime: asset?.updatedAt ?? article.date,
+      authors: asset ? [asset.author] : undefined,
+      siteName: parentMetadata.openGraph?.siteName,
+      images: parentMetadata.openGraph?.images
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.dek,
+      images: parentMetadata.twitter?.images
+    }
   };
 }
 
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = articles.find((item) => item.slug === slug);
 
@@ -57,6 +80,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   }
   const assets = buildPublishingIndex();
   const asset = assets.find((item) => item.url === `/ideas/${article.slug}`);
+  const research = asset?.research;
   const related = (asset ? getRelatedAssets(asset, 4) : []).filter((item) => {
     const pathOnly = item.url.split("#")[0] ?? item.url;
     return !/\.[a-z0-9]+$/i.test(pathOnly);
@@ -71,144 +95,164 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       title: paragraph.split(".")[0].slice(0, 84)
     }))
     .slice(0, 6);
+  const publishedDate = asset?.date ?? article.date;
+  const revisionDate = asset?.updatedAt ?? article.date;
 
   return (
     <>
       <ReadingProgress />
-      <article className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <article className="editorial-shell">
+        <div className="editorial-story-layout">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-mint">{article.theme}</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-white md:text-6xl">{article.title}</h1>
-            <p className="mt-5 text-xl leading-8 text-slate-300">{article.dek}</p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-slate-400">
-              <span>Published {article.date}</span>
-              <span>Updated {asset?.updatedAt ?? article.date}</span>
-              <span>{asset?.readingTime ?? article.readingTime}</span>
-              <span>{asset?.author ?? "Ravikanth Seri"}</span>
-            </div>
-            <div className="mt-10 space-y-6 text-lg leading-8 text-slate-200">
+            <header>
+              <p className="editorial-label editorial-kicker">{article.theme}</p>
+              {research ? (
+                <div className="editorial-meta mb-4">
+                  <span>{research.series.title} · {research.series.number}</span>
+                  <span>{research.id}</span>
+                  <span>{researchKindLabels[research.kind]}</span>
+                </div>
+              ) : null}
+              <h1 className="editorial-title">{article.title}</h1>
+              <p className="editorial-dek mt-5">{article.dek}</p>
+              <ul className="editorial-meta editorial-byline" role="list">
+                <li>Published <time dateTime={publishedDate}>{publishedDate}</time></li>
+                <li>Updated <time dateTime={revisionDate}>{revisionDate}</time></li>
+                <li>{asset?.readingTime ?? article.readingTime}</li>
+                <li>{asset?.author ?? "Ravikanth Seri"}</li>
+              </ul>
+            </header>
+            <div className="editorial-prose">
               {article.body.map((paragraph, index) => (
                 <p id={`section-${index + 1}`} key={paragraph}>{paragraph}</p>
               ))}
+              {article.slug === "causal-graphs-earned-through-investigation" ? <CausalGraphFigure /> : null}
+              {research?.figures.map((figure) => (
+                <figure className="editorial-figure" key={figure.src}>
+                  <Image src={figure.src} alt={figure.alt} width={figure.width} height={figure.height} unoptimized />
+                  <figcaption>{figure.caption}</figcaption>
+                </figure>
+              ))}
             </div>
             {article.reviewWorksheet ? (
-              <div className="mt-10 space-y-6">
-                <Card className="border-signal/25 bg-signal/[0.045] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-signal">Reviewer worksheet</p>
-                  <h2 className="mt-3 text-2xl font-semibold text-white">{article.reviewWorksheet.title}</h2>
-                  <p className="mt-3 text-base leading-7 text-slate-300">{article.reviewWorksheet.purpose}</p>
-                  <div className="mt-6 grid gap-3 md:grid-cols-2">
+              <div className="mt-10">
+                <section className="editorial-panel">
+                  <p className="editorial-label editorial-kicker">Reviewer worksheet</p>
+                  <h2 className="editorial-section-title">{article.reviewWorksheet.title}</h2>
+                  <p className="editorial-dek mt-3">{article.reviewWorksheet.purpose}</p>
+                  <div className="mt-6 grid gap-5 md:grid-cols-2">
                     {article.reviewWorksheet.modes.map((mode) => (
-                      <div key={mode.mode} className="rounded border border-white/10 bg-black/20 p-4">
-                        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-mint">{mode.mode}</p>
+                      <section key={mode.mode} className="editorial-rule border-t pt-4">
+                        <h3 className="editorial-label">{mode.mode}</h3>
                         <dl className="mt-4 space-y-3 text-sm leading-6">
                           <div>
-                            <dt className="font-semibold text-white">Preserves</dt>
-                            <dd className="mt-1 text-slate-300">{mode.preserves}</dd>
+                            <dt className="font-semibold">Preserves</dt>
+                            <dd className="editorial-muted mt-1">{mode.preserves}</dd>
                           </div>
                           <div>
-                            <dt className="font-semibold text-white">Likely loss</dt>
-                            <dd className="mt-1 text-slate-300">{mode.likelyLoss}</dd>
+                            <dt className="font-semibold">Likely loss</dt>
+                            <dd className="editorial-muted mt-1">{mode.likelyLoss}</dd>
                           </div>
                           <div>
-                            <dt className="font-semibold text-white">Reviewer question</dt>
-                            <dd className="mt-1 text-slate-300">{mode.reviewerQuestion}</dd>
+                            <dt className="font-semibold">Reviewer question</dt>
+                            <dd className="editorial-muted mt-1">{mode.reviewerQuestion}</dd>
                           </div>
                         </dl>
-                      </div>
+                      </section>
                     ))}
                   </div>
-                </Card>
-                <Card className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Scoring dimensions</p>
-                  <div className="mt-4 divide-y divide-white/10">
+                </section>
+                <section className="editorial-panel">
+                  <h2 className="editorial-section-title">Scoring dimensions</h2>
+                  <div className="mt-4">
                     {article.reviewWorksheet.dimensions.map((dimension) => (
-                      <div key={dimension.dimension} className="grid gap-3 py-4 md:grid-cols-[0.6fr_1fr_1fr]">
-                        <h3 className="text-base font-semibold text-white">{dimension.dimension}</h3>
-                        <p className="text-sm leading-6 text-slate-300">{dimension.ask}</p>
-                        <p className="text-sm leading-6 text-amber">{dimension.failureSignal}</p>
-                      </div>
+                      <section key={dimension.dimension} className="editorial-rule grid gap-2 border-t py-4 md:grid-cols-[0.6fr_1fr_1fr]">
+                        <h3 className="text-base font-semibold">{dimension.dimension}</h3>
+                        <p className="editorial-muted text-sm leading-6">{dimension.ask}</p>
+                        <p className="text-sm leading-6">{dimension.failureSignal}</p>
+                      </section>
                     ))}
                   </div>
-                </Card>
-                <Card className="border-amber/25 bg-amber/[0.045] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber">Falsification checks</p>
-                  <div className="mt-4 grid gap-3 md:grid-cols-2">
-                    {article.reviewWorksheet.falsification.map((check) => (
-                      <p key={check} className="rounded border border-white/10 bg-black/20 p-3 text-sm leading-6 text-slate-300">
-                        {check}
-                      </p>
-                    ))}
-                  </div>
-                </Card>
+                </section>
+                <section className="editorial-panel">
+                  <h2 className="editorial-section-title">Falsification checks</h2>
+                  <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6">
+                    {article.reviewWorksheet.falsification.map((check) => <li key={check}>{check}</li>)}
+                  </ul>
+                </section>
               </div>
             ) : null}
           </div>
-          <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-            <Card className="p-4">
-              <h2 className="text-sm font-semibold uppercase text-slate-500">Contents</h2>
-              <div className="mt-3 space-y-2">
+          <aside className="editorial-aside">
+            <nav className="editorial-panel" aria-labelledby="ideas-contents">
+              <h2 className="editorial-rail-title" id="ideas-contents">Contents</h2>
+              <ul className="editorial-link-list mt-3 space-y-2 text-sm leading-5" role="list">
                 {toc.map((item) => (
-                  <a key={item.id} href={`#${item.id}`} className="block text-sm leading-5 text-slate-300 hover:text-mint">
-                    {item.title}
-                  </a>
+                  <li key={item.id}><a href={`#${item.id}`}>{item.title}</a></li>
                 ))}
-              </div>
-            </Card>
-            {asset ? (
-              <Card className="p-4">
-                <h2 className="text-sm font-semibold uppercase text-slate-500">Framework layers</h2>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {asset.frameworkLayers.slice(0, 6).map((layer) => (
-                    <span key={layer} className="rounded border border-mint/20 px-2 py-1 text-xs text-mint">{layer}</span>
-                  ))}
-                </div>
-              </Card>
+              </ul>
+            </nav>
+            {asset?.frameworkLayers.length ? (
+              <section className="editorial-panel">
+                <h2 className="editorial-rail-title">Framework layers</h2>
+                <ul className="editorial-label mt-3 space-y-1" role="list">
+                  {asset.frameworkLayers.slice(0, 6).map((layer) => <li key={layer}>{layer}</li>)}
+                </ul>
+              </section>
             ) : null}
-            {asset ? (
-              <Card className="p-4">
-                <h2 className="text-sm font-semibold uppercase text-slate-500">Ask this article</h2>
-                <div className="mt-3 space-y-2">
+            {asset?.askQuestions.length ? (
+              <section className="editorial-panel">
+                <h2 className="editorial-rail-title">Ask this article</h2>
+                <ul className="editorial-link-list mt-3 space-y-2 text-sm leading-5" role="list">
                   {asset.askQuestions.slice(0, 3).map((question) => (
-                    <Link key={question} href={`/ask?prompt=${encodeURIComponent(question)}`} className="block text-sm leading-5 text-slate-300 hover:text-mint">
-                      {question}
-                    </Link>
+                    <li key={question}><Link href={`/ask?prompt=${encodeURIComponent(question)}`}>{question}</Link></li>
                   ))}
-                </div>
-              </Card>
+                </ul>
+              </section>
             ) : null}
           </aside>
         </div>
         {asset ? (
-          <Card className="mt-10">
-            <h2 className="text-xl font-semibold text-white">Version history</h2>
-            <div className="mt-4 space-y-2">
+          <section className="editorial-panel">
+            <h2 className="editorial-section-title">Version history</h2>
+            <ol className="mt-4 space-y-2" role="list">
               {asset.versionHistory.map((entry) => (
-                <p key={`${entry.version}-${entry.date}`} className="text-sm leading-6 text-slate-300">
-                  <span className="font-mono text-mint">{entry.version}</span> · {entry.date} · {entry.note}
-                </p>
+                <li key={`${entry.version}-${entry.date}`} className="editorial-muted text-sm leading-6">
+                  <span className="editorial-label">{entry.version}</span> · <time dateTime={entry.date}>{entry.date}</time> · {entry.note}
+                </li>
               ))}
-            </div>
-          </Card>
+            </ol>
+          </section>
+        ) : null}
+        {research?.references.length ? (
+          <section className="editorial-panel">
+            <h2 className="editorial-section-title">References</h2>
+            <ul className="editorial-link-list mt-4 space-y-2" role="list">
+              {research.references.map((reference) => (
+                <li key={reference.url}><a href={reference.url}>{reference.title}</a></li>
+              ))}
+            </ul>
+          </section>
         ) : null}
         {related.length ? (
-          <Card className="mt-6">
-            <h2 className="text-xl font-semibold text-white">Related reading</h2>
-            <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <section className="editorial-panel">
+            <h2 className="editorial-section-title">Related reading</h2>
+            <ul className="editorial-link-list mt-4 grid gap-5 md:grid-cols-2" role="list">
               {related.map((item) => (
-                <Link key={item.id} href={item.url} className="rounded border border-white/10 bg-black/20 p-3 hover:border-mint/40">
-                  <p className="text-sm font-semibold text-white">{item.title}</p>
-                  <p className="mt-1 text-xs leading-5 text-slate-400">{item.description}</p>
-                </Link>
+                <li key={item.id}>
+                  <Link href={item.url} className="text-sm font-semibold">{item.title}</Link>
+                  <p className="editorial-muted text-sm leading-5">{item.description}</p>
+                </li>
               ))}
-            </div>
-          </Card>
+            </ul>
+          </section>
         ) : null}
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {previous ? <Link href={previous.url} className="rounded border border-white/10 p-4 text-sm text-slate-300 hover:border-mint/40">Previous: {previous.title}</Link> : <span />}
-          {next ? <Link href={next.url} className="rounded border border-white/10 p-4 text-sm text-slate-300 hover:border-mint/40">Next: {next.title}</Link> : null}
-        </div>
+        {previous || next ? (
+          <div className="editorial-panel editorial-story-nav grid gap-x-5 md:grid-cols-2">
+            {previous ? <Link href={previous.url}>Previous: {previous.title}</Link> : null}
+            {next ? <Link href={next.url}>Next: {next.title}</Link> : null}
+          </div>
+        ) : null}
       </article>
     </>
   );
