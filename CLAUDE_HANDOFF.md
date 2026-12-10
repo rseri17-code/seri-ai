@@ -2577,3 +2577,13 @@ work on, the retrieval and content-data layer is the highest-value thing in your
 registry entries store concatenated label strings rather than prose, which is why Ask still answers
 "What is the evidence layer?" with a keyword list. Fixing the corpus makes both the essays and Ask
 better; no amount of page work does.
+
+## SERI.AI 2.0 editorial integration — 2026-12-10
+
+Feature branch `codex/seri-ai-2`. The execution ledger records specialist ownership, source commits and validation evidence in `docs/seri-ai-2-ledger.md`.
+
+- The existing Ideas routes consume the current publishing index and render author, dates, revision history and optional structured research metadata. The editorial palette and self-hosted fonts are scoped to those routes.
+- `67fa122` introduced the currently published homepage thesis. The content, ruled-copy, coherence and rendered-route validators now assert the published thesis and retain the hero, CTA, section order and public boundary checks.
+- Independent baseline review identified two accessibility defects. The home link now gets its accessible name from visible content and the Operations Room evaluation caption uses a higher-contrast text token.
+- The flagship reservation is maintained outside runtime content. Publication requires the owner's approved article.
+- Feature-branch review and preview only. Production release requires explicit owner approval.
