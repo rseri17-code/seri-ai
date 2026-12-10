@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 154">
+  <title>Operational Intelligence context flow</title>
+  <desc>The agent harness reads the shared context store, presents evidence to a human decision maker, and writes investigation outcomes back to the store.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M1 1 6 3.5 1 6" fill="none" stroke="#1e675f" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <path d="M1 38h132v56H1zM174 38h132v56H174zM347 38h132v56H347z" fill="none" stroke="#898d86"/>
+  <g fill="#191b1d" text-anchor="middle" font-family="monospace" font-size="14">
+    <text x="67" y="62">Shared context</text>
+    <text x="67" y="81">store</text>
+    <text x="240" y="72">Agent harness</text>
+    <text x="413" y="72">Human decision</text>
+  </g>
+  <g fill="none" stroke="#1e675f" stroke-width="1.4" marker-end="url(#arrow)">
+    <path d="M133 66h39"/>
+    <path d="M306 66h39"/>
+    <path d="M240 94v30H67V96"/>
+  </g>
+  <text x="154" y="146" fill="#1e675f" text-anchor="middle" font-family="monospace" font-size="12">Writes back</text>
+</svg>

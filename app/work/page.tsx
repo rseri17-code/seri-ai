@@ -41,7 +41,7 @@ const formatFixtureText = (text: string) => text.replace("{fixtureCount}", Strin
 
 export default function WorkPage() {
   return (
-    <>
+    <div className="paper-surface publication-reading">
       <Section eyebrow="Work" title="What I have actually shipped." level="h1">
         <Card className="border-mint/25 bg-mint/[0.05]">
           <BrainCircuit className="mb-5 text-mint" />
@@ -241,6 +241,6 @@ export default function WorkPage() {
       </Section>
 
 
-    </>
+    </div>
   );
 }

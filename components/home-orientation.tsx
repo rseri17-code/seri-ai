@@ -20,17 +20,28 @@ export function HomeOrientation() {
   return (
     <div id="orientation" className="mt-6 border-t border-white/10 pt-6 sm:mt-8 sm:pt-8">
       <figure aria-labelledby="home-orientation-title" aria-describedby="home-orientation-summary">
-        <figcaption className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mint">30-second map</p>
-          <h2 id="home-orientation-title" className="mt-2 text-xl font-semibold leading-tight text-white sm:text-2xl">
-            Store, loop, public demo, filing.
-          </h2>
-          <div id="home-orientation-summary" className="mt-3 max-w-2xl space-y-3 text-sm leading-7 text-slate-300 sm:text-base">
-            <p>
-              A shared store of current production context, and an investigation loop that reads that store
-              and writes what happened back.
-            </p>
+        <figcaption className="home-map-intro">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mint">30-second map</p>
+            <h2 id="home-orientation-title" className="mt-2 text-xl font-semibold leading-tight text-white sm:text-2xl">
+              Store, loop, public demo, filing.
+            </h2>
+            <div id="home-orientation-summary" className="mt-3 max-w-2xl space-y-3 text-sm leading-7 text-slate-300 sm:text-base">
+              <p>
+                A shared store of current production context, and an investigation loop that reads that store
+                and writes what happened back.
+              </p>
+            </div>
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- The static vector needs no optimization. */}
+          <img
+            className="home-context-diagram"
+            src="/diagrams/operational-context-flow.svg"
+            alt="The agent harness reads the shared context store, presents evidence for a human decision, and writes investigation outcomes back to the store."
+            width={480}
+            height={154}
+            loading="lazy"
+          />
         </figcaption>
 
         <div className="mt-5 overflow-hidden rounded-xl border border-mint/25 bg-mint/[0.04]">

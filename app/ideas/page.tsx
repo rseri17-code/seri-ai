@@ -36,7 +36,7 @@ export default function IdeasPage() {
   return (
     <section className="editorial-shell" aria-labelledby="ideas-heading">
       <header>
-        <p className="editorial-label editorial-kicker">Library</p>
+        <p className="editorial-label editorial-kicker">Architecting Intelligence</p>
         <h1 className="editorial-title" id="ideas-heading">Essays, memos, and field notes on Operational Intelligence.</h1>
       </header>
       <ul className="editorial-index" role="list">

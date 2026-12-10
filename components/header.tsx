@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import site from "@/content/site-config.json";
 
 /**
@@ -25,7 +25,10 @@ const primaryNav = [
 export function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const isActive = (href: string) => pathname === href
+    || pathname.startsWith(`${href}/`)
+    || (href === "/library" && (pathname === "/ideas" || pathname.startsWith("/ideas/")));
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -34,22 +37,22 @@ export function Header() {
   const navLinkClass = (href: string) => `nav-link ${isActive(href) ? "nav-link-active" : "nav-link-idle"}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/88 backdrop-blur-xl">
-      <nav aria-label="Primary navigation">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+    <header className="publication-header sticky top-0 z-50">
+      <nav
+        aria-label="Primary navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && isMenuOpen) {
+            setIsMenuOpen(false);
+            menuButton.current?.focus();
+          }
+        }}
+      >
+        <div className="publication-width flex items-center justify-between gap-3 py-3">
           <Link href="/" className="flex min-h-[44px] min-w-0 shrink items-center gap-3">
-            <span aria-hidden="true" className="relative grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-mint/35 bg-[radial-gradient(circle_at_30%_20%,rgba(95,242,181,0.28),transparent_42%),rgba(95,242,181,0.08)] shadow-[0_0_22px_rgba(95,242,181,0.16)]">
-              <span className="absolute left-3 top-3 h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_12px_rgba(95,242,181,0.9)]" />
-              <span className="absolute right-3 top-4 h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_12px_rgba(125,211,252,0.8)]" />
-              <span className="absolute bottom-3 left-4 h-1.5 w-1.5 rounded-full bg-white/80" />
-              <span className="h-px w-5 rotate-12 bg-mint/45" />
-              <span className="absolute h-5 w-px -rotate-45 bg-signal/35" />
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold">{site.owner}</span>
-              {/* The subtitle cost the name itself on a 390px screen: the wordmark truncated to
-                  "Ravikanth ...". Identity wins over the tagline at that width. */}
-              <span className="hidden truncate text-xs text-slate-400 sm:block">Public professional home</span>
+            <span className="publication-wordmark">{site.name}</span>
+            <span className="publication-byline min-w-0">
+              <span className="block truncate">{site.owner}</span>
+              <span className="hidden truncate text-xs xl:block">Public professional home</span>
             </span>
           </Link>
           <div className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
@@ -57,7 +60,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
+                aria-current={pathname === item.href ? "page" : isActive(item.href) ? "location" : undefined}
                 className={navLinkClass(item.href)}
               >
                 {item.label}
@@ -68,29 +71,31 @@ export function Header() {
             <Link
               href="/ask"
               aria-label="Ask the public record"
-              className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded border border-mint/40 bg-mint/10 px-3 py-2 text-sm font-semibold text-mint hover:bg-mint/15 sm:px-4"
+              className="publication-nav-action inline-flex min-h-[44px] items-center whitespace-nowrap px-3 py-2 text-sm font-semibold sm:px-4"
             >
               <span>Ask</span>
             </Link>
             <button
+              ref={menuButton}
               type="button"
               aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded border border-white/15 text-slate-200 hover:bg-white/10 lg:hidden"
+              className="publication-nav-action inline-flex h-11 w-11 items-center justify-center lg:hidden"
             >
               {isMenuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             </button>
           </div>
         </div>
-        <div id="mobile-navigation" className={`${isMenuOpen ? "block" : "hidden"} border-t border-white/10 lg:hidden`}>
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 px-4 py-3 sm:grid-cols-3 sm:px-6 lg:px-8">
+        <div id="mobile-navigation" className={`${isMenuOpen ? "block" : "hidden"} publication-menu lg:hidden`}>
+          <div className="publication-width grid grid-cols-2 gap-2 py-3 sm:grid-cols-3">
             {primaryNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
+                onClick={() => setIsMenuOpen(false)}
+                aria-current={pathname === item.href ? "page" : isActive(item.href) ? "location" : undefined}
                 className={navLinkClass(item.href)}
               >
                 {item.label}

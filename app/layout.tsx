@@ -6,6 +6,8 @@ import { Header } from "@/components/header";
 import { RouteVisitEvents } from "@/components/page-event";
 import { StructuredData } from "@/components/structured-data";
 import "./globals.css";
+import "./editorial-tokens.css";
+import "./publication-shell.css";
 
 export const metadata: Metadata = {
   title: "Ravikanth Seri | seri.ai",

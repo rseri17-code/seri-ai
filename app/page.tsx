@@ -92,23 +92,23 @@ export default function Home() {
   const currentRole = resume.experience[0];
 
   return (
-    <>
+    <div className="publication-home">
       {/* 1 — HERO. Identity, specialty, production proof, two actions. */}
-      <section className="border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <section className="home-lead paper-surface border-b border-white/10">
+        <div className="publication-width home-lead-layout">
+          <div className="home-hero-grid">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-mint sm:text-sm">
                 Ravikanth Seri &mdash; Production AI systems for enterprise operations
               </p>
-              <h1 className="mt-4 max-w-3xl text-[2rem] font-semibold leading-[1.08] text-white sm:text-[2.75rem] lg:text-[3.15rem]">
+              <h1 className="home-title mt-4 text-white">
                 I build evidence-grounded AI systems for enterprise operations.
               </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">
+              <p className="home-intro mt-5 text-slate-200">
                 I maintain a shared store of what&apos;s true in production right now &mdash; who owns the failing thing, what changed, what depends on it, and which customer journey is hurt &mdash; each with a source and a time. An investigation agent reads that store, recommends a next step a person can refuse, and has to show its evidence.
               </p>
 
-              <p className="mt-5 max-w-2xl border-l-2 border-mint/60 pl-4 text-base leading-7 text-slate-200 sm:pl-5">
+              <p className="home-proof mt-5 max-w-2xl border-l-2 border-mint/60 pl-4 text-slate-200 sm:pl-5">
                 I designed and ran an agent that investigates production outages that way &mdash; from first build through daily use. That system stays private. What&apos;s on this site is separate work you can inspect.
                 {" "}<Link href="/work#production-delivery" className="font-semibold text-mint underline decoration-mint/30 underline-offset-4">Read what I delivered and the published outcomes.</Link>
               </p>
@@ -135,7 +135,7 @@ export default function Home() {
 
             {/* Editorial portrait. The frame, mint edge, and quiet vignette live on Portrait size="xl".
                 The caption under the image is the byline. */}
-            <figure className="m-0 lg:justify-self-end">
+            <figure className="home-byline m-0">
               <Portrait size="xl" />
               <figcaption className="mt-5 max-w-xs">
                 <p className="text-lg font-semibold leading-7 text-white">{professionalGraph.identity.person}</p>
@@ -161,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* 2 — SIGNATURE THESIS. Eyebrow, short H2, prominent lead, then the concept once. */}
-      <section className="border-b border-white/10 bg-white/[0.015]">
+      <section className="home-thesis paper-surface border-b border-white/10">
         <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber sm:text-sm">
             The failure I design against
@@ -204,6 +204,7 @@ export default function Home() {
       </section>
 
       {/* 3 — FLAGSHIP PROOF. The dominant moment on the page. */}
+      <div className="home-instrument">
       <Section eyebrow="The Operations Room" title="Watch an investigation hold itself to account.">
         <p className="mb-8 max-w-3xl text-lg leading-9 text-slate-300">
           Ten stages of a synthetic case. Confidence rises, then falls when a contradiction lands. Check the
@@ -211,10 +212,12 @@ export default function Home() {
         </p>
         <OperationsRoomPreview />
       </Section>
+      </div>
 
       {/* 4 — SELECTED WORK. Exactly three bodies of work, editorial rather than a card wall.
           A compact public-safe case-study teaser (Codebase Memory → /projects/codebase-memory)
           may follow those three cards. This orientation pass does not own that slot. */}
+      <div className="paper-surface home-work">
       <Section eyebrow="Selected work" title="Three bodies of work.">
         <div className="grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10">
           {selectedWork.map((item, i) => (
@@ -307,16 +310,23 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        <Link
-          href="/patterns"
-          className="mt-9 inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
-        >
-          The ten architecture patterns, in build order <ArrowIcon size={16} />
-        </Link>
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link href="/ideas" className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4">
+            All essays <ArrowIcon size={16} />
+          </Link>
+          <Link
+            href="/patterns"
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-mint underline decoration-mint/35 underline-offset-4 hover:decoration-mint"
+          >
+            The ten architecture patterns, in build order <ArrowIcon size={16} />
+          </Link>
+        </div>
       </Section>
 
+      </div>
+
       {/* 7 — CLOSING INVITATION. One primary action. */}
-      <section className="border-t border-white/10 bg-white/[0.015]">
+      <section className="home-close paper-surface border-t border-white/10">
         <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <h2 className="text-3xl font-semibold leading-tight text-white md:text-4xl">
             If you are putting agents near production, I would like to hear how it is going.
@@ -341,6 +351,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

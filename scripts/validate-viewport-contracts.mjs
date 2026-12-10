@@ -26,7 +26,7 @@ const routeContracts = [
       // hero widget, which is a layout, not a responsive invariant. These assert that the page
       // still adapts: a stacking hero, a responsive selected-work composition, and the flagship
       // preview, which is the one place where a horizontal rail has to stay usable on a phone.
-      "lg:grid-cols-[1.15fr_0.85fr]",
+      "home-hero-grid",
       "lg:grid-cols-[0.44fr_0.56fr]",
       "sm:grid-cols-[auto_1fr]",
       "OperationsRoomPreview",
@@ -178,6 +178,12 @@ for (const contract of routeContracts) {
   expect(!source.includes("w-screen"), `${contract.route}: ${contract.file} should avoid w-screen because it commonly causes mobile overflow`);
   expect(!source.includes("min-w-[100vw]"), `${contract.route}: ${contract.file} should avoid viewport min-width because it commonly causes mobile overflow`);
 }
+
+const publicationStyles = read("app/publication-shell.css");
+expect(
+  /@media\s*\(min-width:\s*64rem\)\s*\{\s*\.home-hero-grid\s*\{[^}]*grid-template-columns:/.test(publicationStyles),
+  "/: the homepage hero must switch from stacked to two columns at the desktop breakpoint"
+);
 
 // Index against the rendered markup only. The file header documents the ruled section order, so
 // indexing the raw source matched the comment instead of the section and reported a false break.

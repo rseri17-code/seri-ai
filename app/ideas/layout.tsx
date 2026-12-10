@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "../editorial-tokens.css";
 import "./editorial.css";
 
 export default function IdeasLayout({ children }: { children: ReactNode }) {

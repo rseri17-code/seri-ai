@@ -22,7 +22,7 @@
   font-display: swap;
 }
 
-.editorial-surface {
+:root {
   --editorial-paper: #f5f3ee;
   --editorial-ink: #191b1d;
   --editorial-teal: #287c73;

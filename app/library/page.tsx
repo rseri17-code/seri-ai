@@ -74,7 +74,7 @@ export default function LibraryPage() {
   ] as const;
 
   return (
-    <>
+    <div className="paper-surface publication-reading">
       <Section eyebrow="Library" title="Public assets for Operational Intelligence." level="h1">
         <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
           <Card className="h-fit">
@@ -274,6 +274,6 @@ export default function LibraryPage() {
           ))}
         </div>
       </Section>
-    </>
+    </div>
   );
 }

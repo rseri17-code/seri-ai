@@ -191,7 +191,7 @@ export default function BackgroundPage() {
   const current = roles[0];
 
   return (
-    <>
+    <div className="paper-surface publication-reading">
       {/* 1 — OPENING. Identity, origin, two actions. */}
       <Section eyebrow="Background" title="Where the thesis comes from." level="h1">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
@@ -350,6 +350,6 @@ export default function BackgroundPage() {
           problem, then built the system I wanted operators to have.
         </p>
       </Section>
-    </>
+    </div>
   );
 }
