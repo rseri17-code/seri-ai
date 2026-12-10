@@ -2597,3 +2597,7 @@ Feature branch `codex/seri-ai-2`. The execution ledger records specialist owners
 - Independent baseline review identified two accessibility defects. The home link now gets its accessible name from visible content and the Operations Room evaluation caption uses a higher-contrast text token.
 - The flagship reservation is maintained outside runtime content. Publication requires the owner's approved article.
 - Feature-branch review and preview only. Production release requires explicit owner approval.
+
+## ARCHITECTING INTELLIGENCE HOMEPAGE PREVIEW — 2026-12-10
+
+Preview only. The homepage introduces Architecting Intelligence as the editorial identity, with Operational Intelligence as the established flagship research domain. It points readers to the published doctrine, reference architecture and synthetic Operations Room replay. The frozen H1, the two primary actions and all navigation destinations carry forward. The shared masthead and opening use graphite, and the reading sections retain the paper palette. The reserved first article remains withheld.

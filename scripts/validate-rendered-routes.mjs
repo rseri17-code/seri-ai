@@ -14,6 +14,7 @@ const routeContracts = [
     // Repointed 2026-08-30 for the homepage redesign. Rendered-HTML assertions for the seven
     // ruled sections, checked against the built page rather than the source.
     required: [
+      "Architecting Intelligence",
       "I build evidence-grounded AI systems for enterprise operations.",
       "Ravikanth Seri",
       "Production AI systems",
@@ -48,6 +49,7 @@ const routeContracts = [
       "Staff or Principal conversations"
     ],
     before: [
+      ["Architecting Intelligence", "I build evidence-grounded AI systems for enterprise operations."],
       // A mobile visitor reaches an action before the page starts explaining itself.
       ["Enter the Operations Room", "The failure I design against"],
       ["Explore the body of work", "The failure I design against"],
