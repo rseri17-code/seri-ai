@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-labelledby="diagram-title diagram-description">
   <title id="diagram-title">Evidence to accountable action</title>
   <desc id="diagram-description">Operational signals and current context feed an investigation. The harness checks evidence and policy before a person reviews the recommendation. The observed outcome returns to context.</desc>
+  <style>
+    @media (max-width: 390px) {
+      .diagram-stages { font-size: 30px; transform: translateY(10px); }
+      .diagram-details { display: none; }
+      .diagram-feedback { font-size: 24px; }
+    }
+  </style>
   <rect x="1" y="1" width="558" height="418" rx="4" fill="#202526" stroke="#596866"/>
   <g fill="none" stroke="#94D3C8" stroke-width="2">
     <path d="M79 119v37m0 67v37"/>
@@ -18,16 +25,16 @@
     <text x="64" y="196">02</text>
     <text x="64" y="300">03</text>
   </g>
-  <g fill="#F5F3EE" font-family="system-ui, sans-serif" font-size="23" font-weight="600">
+  <g class="diagram-stages" fill="#F5F3EE" font-family="system-ui, sans-serif" font-size="23" font-weight="600">
     <text x="109" y="80">Signals and evidence</text>
     <text x="109" y="184">Investigation harness</text>
     <text x="109" y="288">Human decision</text>
   </g>
-  <g fill="#C6CDC8" font-family="system-ui, sans-serif" font-size="18">
+  <g class="diagram-details" fill="#C6CDC8" font-family="system-ui, sans-serif" font-size="18">
     <text x="109" y="104">Owner, change, dependencies, impact</text>
     <text x="109" y="208">Source checks, replay and policy</text>
     <text x="109" y="312">Review evidence and recommendation</text>
-    <text x="109" y="377">Observed outcomes inform context</text>
   </g>
+  <text class="diagram-feedback" x="109" y="377" fill="#C6CDC8" font-family="system-ui, sans-serif" font-size="18">Observed outcomes inform context</text>
   <path d="M51 371h40" stroke="#94D3C8" stroke-width="2" stroke-dasharray="5 6"/>
 </svg>
