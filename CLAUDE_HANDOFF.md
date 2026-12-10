@@ -4,12 +4,12 @@ Last updated: 2026-12-10
 
 ## PHASE II INTEGRATION (SERI.AI 2.0) - 2026-12-10
 
-Preview-only. Do not merge. PR #20 stays draft. Nothing from this phase is pushed.
+Preview-only. Do not merge. PR #20 stays draft. Branch pushed as `claude/seri-ai-2-phase2-integ` with a draft PR stacked on `codex/seri-ai-2`.
 
 - Integration branch `claude/seri-ai-2-phase2-integ` on top of PR #20 head `b7a2ae1`. Specialist reports, ledger and open owner decisions: `docs/seri-ai-2-phase2/` and `docs/seri-ai-2-ledger.md`.
 - Dependencies: audit 16 to 0. Next 16.5.1, zod 4, openai 6. Provider-backed Ask is not verified live.
 - Publishing admission is now an allow-list on published status. New unpublished records must not live in `articles.json` or `content-registry.json`.
-- Frozen homepage contracts untouched. Hero second CTA is invisible (`text-ink` on dark) and waits for owner approval.
+- Owner approved the principal-engineer recommendations on 2026-12-10. Applied: hero second CTA now `text-white` (label and href unchanged, it was invisible), "All essays" back-link on articles, "Browse the essay index" link in Library, `/search` selects `w-full min-w-0` (390px overflow gone). Nav stays frozen.
 - Public-safety scan still shows five inherited lines. Owner decisions C1 and C2.
 
 ## NEXT.JS 16.3.6 UPGRADE — 2026-09-27

@@ -105,6 +105,9 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
         <div className="editorial-story-layout">
           <div>
             <header>
+              <p className="editorial-backlink-row">
+                <Link href="/ideas" className="editorial-backlink">All essays</Link>
+              </p>
               <p className="editorial-label editorial-kicker">{article.theme}</p>
               {research ? (
                 <div className="editorial-meta mb-4">

@@ -1,6 +1,6 @@
 # SERI.AI 2.0 Phase II: remaining owner decisions
 
-Status of PR #20 and everything here: draft, nothing merged, nothing deployed, nothing pushed from this phase. Items are ordered by how much they block or how cheap they are to close. "Recommend" is the lane's view, not a ruling.
+Status: PR #20 is draft. Nothing merged or deployed. A1, A2 step 1, A3, A4 and F6 were approved on 2026-12-10 and are applied or in progress; see the stacked draft PR. Items are ordered by how much they block or how cheap they are to close. "Recommend" is the lane's view, not a ruling.
 
 ## A. Approve or reject now (small, concrete)
 

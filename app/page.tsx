@@ -126,7 +126,7 @@ export default function Home() {
                   href="/work"
                   eventName="homepage_cta_click"
                   eventProperties={{ cta: "explore_body_of_work" }}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded border border-white/25 px-6 py-3 text-base font-semibold text-ink"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded border border-white/25 px-6 py-3 text-base font-semibold text-white"
                 >
                   Explore the body of work
                 </TrackedLink>
