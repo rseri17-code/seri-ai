@@ -95,12 +95,12 @@ export default function Home() {
   return (
     <div className="publication-home">
       {/* 1 — HERO. Identity, specialty, production proof, two actions. */}
-      <section className="home-lead">
+      <section className="home-lead" aria-labelledby="architecting-title">
         <div className="architecting-opening">
           <div className="publication-width">
             <div className="architecting-grid">
               <div className="architecting-copy">
-                <p className="architecting-title">{architectingIntelligence.title}</p>
+                <p className="architecting-title" id="architecting-title">{architectingIntelligence.title}</p>
                 <p className="architecting-summary">{architectingIntelligence.summary}</p>
                 <h1 className="home-title">
                   I build evidence-grounded AI systems for enterprise operations.
