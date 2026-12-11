@@ -2601,3 +2601,7 @@ Feature branch `codex/seri-ai-2`. The execution ledger records specialist owners
 ## ARCHITECTING INTELLIGENCE HOMEPAGE PREVIEW — 2026-12-10
 
 Preview only. The homepage introduces Architecting Intelligence as the editorial identity, with Operational Intelligence as the established flagship research domain. It points readers to the published doctrine, reference architecture and synthetic Operations Room replay. The frozen H1, the two primary actions and all navigation destinations carry forward. The shared masthead and opening use graphite, and the reading sections retain the paper palette. The reserved first article remains withheld.
+
+## RESEARCH-FIRST HOMEPAGE ACTIONS — 2026-12-11
+
+The homepage opens the published Ideas index through “Read the research,” followed by “Enter the Operations Room.” These actions reflect the publication and its evidence path. Work remains reachable from navigation and the homepage author byline. The existing homepage H1 remains in place. Preview only.

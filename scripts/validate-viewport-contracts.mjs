@@ -192,9 +192,9 @@ const homePage = homePageSource.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/
 // The invariant these protect is unchanged and still worth protecting: a mobile visitor must reach
 // an action before the page starts explaining itself. Only the CTA labels and the markers for
 // "deeper content" moved, in the 2026-08-30 redesign.
-const heroPrimaryCta = homePage.indexOf("Enter the Operations Room");
-const heroSecondaryCta = homePage.indexOf("Explore the body of work");
-expect(heroPrimaryCta > -1 && heroSecondaryCta > -1, "/: homepage must offer both hero actions");
+const heroPrimaryCta = homePage.indexOf("Read the research");
+const heroSecondaryCta = homePage.indexOf("Enter the Operations Room");
+expect(heroPrimaryCta >= 0 && heroPrimaryCta < heroSecondaryCta, "/: research must precede the Operations Room in the homepage actions");
 expect(
   heroPrimaryCta < homePage.indexOf("The failure I design against"),
   "/: homepage primary CTA must render before the signature-thesis section"

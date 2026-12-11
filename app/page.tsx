@@ -107,20 +107,20 @@ export default function Home() {
                 </h1>
                 <div className="architecting-cta">
                   <TrackedLink
+                    href="/ideas"
+                    eventName="homepage_cta_click"
+                    eventProperties={{ cta: "read_research" }}
+                    className="bg-mint min-h-[48px]"
+                  >
+                    Read the research
+                  </TrackedLink>
+                  <TrackedLink
                     href="/investigation-room"
                     eventName="homepage_cta_click"
                     eventProperties={{ cta: "enter_operations_room" }}
-                    className="bg-mint min-h-[48px]"
-                  >
-                    Enter the Operations Room
-                  </TrackedLink>
-                  <TrackedLink
-                    href="/work"
-                    eventName="homepage_cta_click"
-                    eventProperties={{ cta: "explore_body_of_work" }}
                     className="border min-h-[48px]"
                   >
-                    Explore the body of work
+                    Enter the Operations Room
                   </TrackedLink>
                 </div>
               </div>

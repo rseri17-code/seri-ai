@@ -20,7 +20,7 @@ const routeContracts = [
       "Production AI systems",
       "enterprise SRE investigation",
       "Enter the Operations Room",
-      "Explore the body of work",
+      "Read the research",
       // The 2026-10-27 homepage thesis update frames the failure through coherence.
       "Intelligence can be distributed.",
       "Operational understanding cannot be fragmented.",
@@ -51,8 +51,9 @@ const routeContracts = [
     before: [
       ["Architecting Intelligence", "I build evidence-grounded AI systems for enterprise operations."],
       // A mobile visitor reaches an action before the page starts explaining itself.
+      ["Read the research", "Enter the Operations Room"],
       ["Enter the Operations Room", "The failure I design against"],
-      ["Explore the body of work", "The failure I design against"],
+      ["Read the research", "The failure I design against"],
       ["Enter the Operations Room", "Fifteen years across enterprise integration"],
       // Ruled section order, asserted end to end on the rendered page.
       ["I build evidence-grounded AI systems for enterprise operations.", "The failure I design against"],

@@ -225,7 +225,7 @@ for (const required of [
   "Production AI systems for enterprise operations.",
   "enterprise SRE investigation",
   "Enter the Operations Room",
-  "Explore the body of work",
+  "Read the research",
   // Section 2 - signature thesis, stated once.
   "The failure I design against",
   "Operational understanding cannot be fragmented.",

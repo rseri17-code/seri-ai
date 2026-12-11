@@ -37,7 +37,7 @@ const rulings = [
       "investigates production outages that way",
       "separate work you can inspect",
       "Enter the Operations Room",
-      "Explore the body of work"
+      "Read the research"
     ],
     forbidden: [
       // The third-person hero a previous session replaced twice. Still out.
