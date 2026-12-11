@@ -15,34 +15,57 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card } from "@/components/card";
-import { Section } from "@/components/section";
 import { articles } from "@/content/site";
 import { publicRouteMetadata } from "@/lib/metadata";
+import { buildPublishingIndex } from "@/lib/publishing";
 
-export const metadata: Metadata = publicRouteMetadata({
+const indexMetadata = publicRouteMetadata({
   title: "Ideas | seri.ai",
   description: "Essays, memos, and field notes by Ravikanth Seri on Operational Intelligence, Agentic SRE, Transaction Intelligence, evidence graphs, and AI evaluation.",
   path: "/ideas"
 });
 
+export const metadata: Metadata = {
+  ...indexMetadata,
+  alternates: { ...indexMetadata.alternates, types: { "application/rss+xml": "/rss.xml" } }
+};
+
 export default function IdeasPage() {
+  const assetsByUrl = new Map(buildPublishingIndex().map((asset) => [asset.url, asset]));
+
   return (
-    <Section eyebrow="Library" title="Essays, memos, and field notes on Operational Intelligence." level="h1">
-      <div className="grid gap-4 md:grid-cols-2">
-        {articles.map((article) => (
-          <Link key={article.slug} href={`/ideas/${article.slug}`}>
-            <Card className="h-full transition hover:border-mint/40">
-              <div className="flex items-center justify-between gap-4 text-sm text-slate-400">
-                <span className="text-mint">{article.theme}</span>
-                <span>{article.readingTime}</span>
-              </div>
-              <h2 className="mt-4 text-2xl font-semibold text-white">{article.title}</h2>
-              <p className="mt-3 text-slate-300">{article.dek}</p>
-            </Card>
-          </Link>
-        ))}
-      </div>
-    </Section>
+    <section className="editorial-shell" aria-labelledby="ideas-heading">
+      <header>
+        <p className="editorial-label editorial-kicker">Library</p>
+        <h1 className="editorial-title" id="ideas-heading">Essays, memos, and field notes on Operational Intelligence.</h1>
+      </header>
+      <ul className="editorial-index" role="list">
+        {articles.map((article) => {
+          const href = `/ideas/${article.slug}`;
+          const asset = assetsByUrl.get(href);
+
+          return (
+            <li key={article.slug}>
+              <article>
+                <div>
+                  <p className="editorial-label">{article.theme}</p>
+                  <p className="editorial-meta mt-2">
+                    <time dateTime={article.date}>{article.date}</time>
+                    <span>{asset?.readingTime ?? article.readingTime}</span>
+                  </p>
+                  {asset?.research ? (
+                    <p className="editorial-label mt-2">{asset.research.series.title} · {asset.research.series.number}</p>
+                  ) : null}
+                </div>
+                <div>
+                  <h2 className="editorial-index-title"><Link href={href}>{article.title}</Link></h2>
+                  <p className="editorial-dek mt-2">{article.dek}</p>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

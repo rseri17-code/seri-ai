@@ -119,12 +119,12 @@ export function ContentSearch({ sources }: { sources: PublicSource[] }) {
           placeholder="Search Operational Intelligence, agents, RCA, evaluation..."
           className="rounded border border-white/10 bg-ink px-4 py-3 text-white outline-none focus:border-mint/60"
         />
-        <select aria-label="Filter by topic" value={topic} onChange={(event) => setTopic(event.target.value)} className="rounded border border-white/10 bg-ink px-4 py-3 text-white">
+        <select aria-label="Filter by topic" value={topic} onChange={(event) => setTopic(event.target.value)} className="w-full min-w-0 rounded border border-white/10 bg-ink px-4 py-3 text-white">
           {topics.map((item) => (
             <option key={item}>{item}</option>
           ))}
         </select>
-        <select aria-label="Filter by tag" value={tag} onChange={(event) => setTag(event.target.value)} className="rounded border border-white/10 bg-ink px-4 py-3 text-white">
+        <select aria-label="Filter by tag" value={tag} onChange={(event) => setTag(event.target.value)} className="w-full min-w-0 rounded border border-white/10 bg-ink px-4 py-3 text-white">
           {tags.map((item) => (
             <option key={item}>{item}</option>
           ))}
@@ -145,7 +145,7 @@ export function ContentSearch({ sources }: { sources: PublicSource[] }) {
             aria-label={`Filter by ${label}`}
             value={String(value)}
             onChange={(event) => (setter as (value: string) => void)(event.target.value)}
-            className="rounded border border-white/10 bg-ink px-3 py-2 text-sm text-white"
+            className="w-full min-w-0 rounded border border-white/10 bg-ink px-3 py-2 text-sm text-white"
           >
             {(options as string[]).map((item) => (
               <option key={item}>{item}</option>

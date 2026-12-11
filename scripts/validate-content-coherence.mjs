@@ -228,8 +228,8 @@ for (const required of [
   "Explore the body of work",
   // Section 2 - signature thesis, stated once.
   "The failure I design against",
-  "misfire because they lack intelligence",
-  "the Authorized Misfire",
+  "Operational understanding cannot be fragmented.",
+  "Authorized Misfire</strong> &mdash; an action",
   // Section 3 - flagship proof.
   // Renamed 2026-08-31: "Flagship proof" rated the exhibit instead of naming it. The section
   // order it guards is unchanged; only the marker moved.

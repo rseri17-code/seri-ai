@@ -78,7 +78,7 @@ export function SreReferenceRun() {
           </div>
           <div className="rounded-xl border border-white/10 bg-black/20 p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Evaluation gate</p>
-            {snapshot.gate ? <ul className="mt-3 space-y-2 text-sm">{Object.entries(snapshot.gate).filter(([key]) => key !== "blocked").map(([key, pass]) => <li key={key} className="flex items-center justify-between capitalize text-slate-300"><span>{key}</span>{pass ? <Check className="text-mint" size={16} /> : <X className="text-amber" size={16} />}</li>)}</ul> : <p className="mt-3 text-sm text-slate-500">Waiting for evidence coverage.</p>}
+            {snapshot.gate ? <ul className="mt-3 space-y-2 text-sm">{Object.entries(snapshot.gate).filter(([key]) => key !== "blocked").map(([key, pass]) => <li key={key} className="flex items-center justify-between capitalize text-slate-300"><span>{key}</span>{pass ? <Check className="text-mint" size={16} /> : <X className="text-amber" size={16} />}</li>)}</ul> : <p className="mt-3 text-sm text-slate-400">Waiting for evidence coverage.</p>}
             {snapshot.gate && <p className={`mt-3 text-sm font-semibold ${snapshot.gate.blocked ? "text-amber" : "text-mint"}`}>{snapshot.gate.blocked ? "BLOCKED · unsupported recommendation" : "REVIEWABLE · human decision required"}</p>}
           </div>
           <fieldset disabled={!snapshot.awaitingDecision} className="rounded-xl border border-white/10 p-4 disabled:opacity-50">

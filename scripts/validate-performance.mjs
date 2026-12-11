@@ -112,7 +112,7 @@ if (fs.existsSync(criticalRouteManifest)) {
 
 const prerenderManifest = path.join(nextDir, "prerender-manifest.json");
 if (fs.existsSync(prerenderManifest)) {
-  const manifest = JSON.parse(fs.readFileSync(prerenderManifest, "utf8"));
+  JSON.parse(fs.readFileSync(prerenderManifest, "utf8"));
 }
 
 if (errors.length) {

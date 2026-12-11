@@ -369,16 +369,13 @@ for (const required of [
   "AIOps Lead Architect",
   "Production AI systems for enterprise operations.",
   "enterprise SRE investigation",
-  "misfire because they lack intelligence",
-  // Repointed 2026-08-30 (refinement pass). Same four invariants the thesis section must state:
-  // rebuild current context, connect the findings, keep unknowns visible, leave the consequential
-  // action to a person. Only the wording moved.
-  "rebuild what is happening now",
-  "show how the findings connect",
-  "keep the unknowns visible",
-  // Repointed 2026-09-22: the thesis paragraph was tightened and reflowed. The invariant is
-  // still that a person owns the consequential action. Do not require the old line break.
-  "anything consequential to a person",
+  // The 2026-10-27 thesis revision frames the same failure through coherence.
+  "Intelligence can be distributed.",
+  "Operational understanding cannot be fragmented.",
+  "Context Acquisition Tax",
+  "Authorized Misfire",
+  "time-aware understanding of system state, dependencies, evidence, and business consequences",
+  "connects distributed evidence through shared operational context",
   // Repointed 2026-08-31. This pin required the literal phrase "inspectable without it", which sat
   // in the hero's third sentence as a confidentiality disclaimer — copy written for the
   // public-safety rule, not for a reader, and defensive in the first 200 words of the site. The

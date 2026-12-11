@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
+import * as z from "zod";
 import { getRuntimeEnvironment } from "@/lib/env";
 import { clientKey, rateLimit, rateLimitedResponse, withTimeout } from "@/lib/production-guards";
 import { getSupabaseAdmin } from "@/lib/supabase";

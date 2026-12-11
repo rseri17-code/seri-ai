@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { productionDeliveryContent, productionDeliveryUrl } from "./production-delivery";
+import { isPublicArticle } from "../content/research-lifecycle";
 import { articles, askLiveReviewPacket, contentRegistry, identityAsset, keyboardAccessibilityWalkthroughs, mobileTouchWalkthroughs, nowPage, patterns, portraitIntake, practitionerReviewPacket, principles, professionalGraph, projectProof, projects, proofBacklog, publicCode, publicationSpine, qualityScorecard, resume, site, thesisRadar, thesisRadarLifecycle, visitorReviewKit } from "../content/site";
 
 export type WikiStatus = "draft" | "review" | "approved" | "published" | "archived";
@@ -484,24 +485,30 @@ export function buildPublicSourceIndex(): PublicSource[] {
     status: "published" as const
   }));
 
-  const articleSources = articles.map((article) => ({
-    id: `article:${article.slug}`,
-    title: article.title,
-    description: article.dek,
-    content: `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`,
-    url: `/ideas/${article.slug}`,
-    type: "article" as const,
-    category: article.theme,
-    tags: [article.theme],
-    author: "Ravikanth Seri",
-    assetType: "article",
-    date: article.date,
-    frameworkLayers: [],
-    principles: [],
-    patterns: [],
-    products: [],
-    status: "published" as const
-  }));
+  const articleSources = articles.filter(isPublicArticle).map((article) => {
+    const research = article.research;
+    const metadata = research ? [research.id, research.series.id, research.series.title, research.kind, ...(research.domain ? [research.domain] : [])] : [];
+    const articleContent = `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`;
+
+    return {
+      id: `article:${article.slug}`,
+      title: article.title,
+      description: article.dek,
+      content: research ? `${[...metadata, article.author].filter(Boolean).join(". ")}. ${articleContent}` : articleContent,
+      url: `/ideas/${article.slug}`,
+      type: "article" as const,
+      category: article.theme,
+      tags: [article.theme, ...metadata],
+      author: article.author ?? "Ravikanth Seri",
+      assetType: "article",
+      date: article.date,
+      frameworkLayers: [],
+      principles: [],
+      patterns: [],
+      products: [],
+      status: "published" as const
+    };
+  });
 
   const registrySources = contentRegistry
     .filter((item) => item.status === "published")

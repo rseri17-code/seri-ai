@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
-    "build": "npm run validate:sre-run && npm run validate:codebase-memory && npm run validate:content && npm run validate:ruled && npm run validate:ownership && npm run validate:coherence && npm run validate:handoff && npm run validate:contracts && npm run validate:reference && npm run validate:doctrine && npm run validate:deployment && npm run validate:security && npm run validate:routes && npm run validate:links && npm run validate:viewport && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-quality && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake && npm run validate:publishing && npm run validate:knowledge-graph && npm run validate:discovery && npm run validate:retrieval && npm run validate:analytics && npm run validate:api && npm run validate:ask-llm && npm run validate:a11y && npm run evals && next build && npm run validate:rendered && npm run validate:performance && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake",
+    "build": "npm run validate:sre-run && npm run validate:codebase-memory && npm run validate:content && npm run validate:ruled && npm run validate:ownership && npm run validate:coherence && npm run validate:handoff && npm run validate:contracts && npm run validate:reference && npm run validate:doctrine && npm run validate:deployment && npm run validate:security && npm run validate:routes && npm run validate:links && npm run validate:viewport && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-quality && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake && npm run validate:publishing && npm run validate:golden-ids && npm run validate:draft-exclusion && npm run validate:knowledge-graph && npm run validate:discovery && npm run validate:retrieval && npm run validate:analytics && npm run validate:api && npm run validate:ask-llm && npm run validate:a11y && npm run evals && next build && npm run validate:draft-exclusion-built && npm run validate:fixture-absent && npm run validate:rendered && npm run validate:performance && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake",
     "start": "next start",
     "lint": "eslint .",
-    "test": "npm run validate:sre-run && npm run validate:codebase-memory && npm run validate:content && npm run validate:ruled && npm run validate:ownership && npm run validate:coherence && npm run validate:handoff && npm run validate:contracts && npm run validate:reference && npm run validate:doctrine && npm run validate:deployment && npm run validate:security && npm run validate:routes && npm run validate:links && npm run validate:viewport && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-quality && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake && npm run validate:publishing && npm run validate:knowledge-graph && npm run validate:discovery && npm run validate:retrieval && npm run validate:analytics && npm run validate:api && npm run validate:ask-llm && npm run validate:a11y && npm run evals && npm run typecheck",
+    "test": "npm run validate:sre-run && npm run validate:codebase-memory && npm run validate:content && npm run validate:ruled && npm run validate:ownership && npm run validate:coherence && npm run validate:handoff && npm run validate:contracts && npm run validate:reference && npm run validate:doctrine && npm run validate:deployment && npm run validate:security && npm run validate:routes && npm run validate:links && npm run validate:viewport && npm run validate:visual-qa && npm run validate:touch && npm run validate:keyboard && npm run validate:ask-quality && npm run validate:ask-live-review && npm run validate:practitioner-review && npm run validate:portrait-intake && npm run validate:publishing && npm run validate:golden-ids && npm run validate:draft-exclusion && npm run validate:knowledge-graph && npm run validate:discovery && npm run validate:retrieval && npm run validate:analytics && npm run validate:api && npm run validate:ask-llm && npm run validate:a11y && npm run evals && npm run typecheck",
     "typecheck": "tsc --noEmit",
     "handoff:claude": "node scripts/create-claude-handoff.mjs",
     "validate:content": "node scripts/validate-content.mjs",
@@ -25,6 +25,7 @@
     "validate:routes": "node scripts/validate-route-integrity.mjs",
     "validate:viewport": "node scripts/validate-viewport-contracts.mjs",
     "validate:rendered": "node scripts/validate-rendered-routes.mjs",
+    "validate:fixture-absent": "node scripts/validate-fixture-absent.mjs --require-build",
     "validate:ask-quality": "node scripts/validate-ask-quality-rubric.mjs",
     "validate:ask-live-review": "node scripts/validate-ask-live-review-packet.mjs",
     "validate:practitioner-review": "node scripts/validate-practitioner-review-packet.mjs",
@@ -49,23 +50,26 @@
     "validate:ruled": "node scripts/validate-ruled-copy.mjs",
     "validate:ownership": "node scripts/validate-copy-ownership.mjs",
     "validate:sre-run": "node scripts/validate-sre-reference-run.mjs",
-    "validate:codebase-memory": "node scripts/validate-codebase-memory.mjs"
+    "validate:codebase-memory": "node scripts/validate-codebase-memory.mjs",
+    "validate:golden-ids": "node scripts/validate-golden-ids.mjs",
+    "validate:draft-exclusion": "node scripts/validate-draft-exclusion.mjs",
+    "validate:draft-exclusion-built": "node scripts/validate-draft-exclusion.mjs --built",
+    "golden:generate": "node scripts/generate-golden-ids.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.56.0",
     "@supabase/supabase-js": "^2.50.3",
     "framer-motion": "^12.23.0",
     "lucide-react": "^0.525.0",
-    "next": "16.3.6",
-    "openai": "^5.8.2",
+    "openai": "^6.49.0",
     "posthog-js": "^1.256.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "zod": "^3.25.67"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "postcss": "$postcss",
-    "sharp": "0.35.4",
+    "sharp": "0.35.6",
     "browserslist": "4.29.1",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0"
@@ -76,8 +80,9 @@
     "@types/react-dom": "19.3.0",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "16.5.1",
     "jiti": "^1.21.7",
+    "next": "16.5.1",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3"
