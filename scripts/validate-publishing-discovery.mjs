@@ -14,13 +14,15 @@ const {
   buildMonthlyNewsletterExport,
   buildPublishingIndex,
   buildRssFeed,
+  getPublicResearchDomains,
   getPublicationChangelog,
   searchPublishingIndex
 } = jiti("../lib/publishing.ts");
 
-const { articles } = jiti("../content/site.ts");
+const { allArticleRecords } = jiti("../content/site.ts");
 const { researchMetadata } = jiti("../content/research-metadata.ts");
-const { buildPublicSourceIndex, searchPublicContent } = jiti("../lib/content.ts");
+const { nonPublicArticleRecords, researchDomains, researchSeries } = jiti("../content/research-lifecycle.ts");
+const { buildPublicSourceIndex, getAllWikiNotes, searchPublicContent } = jiti("../lib/content.ts");
 const { buildLlmsTxt } = jiti("../lib/llms.ts");
 const { localSearch, resolveAskContext } = jiti("../lib/search.ts");
 const sitemap = jiti("../app/sitemap.ts").default;
@@ -51,7 +53,27 @@ function validPublicationDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().startsWith(value);
 }
 
-for (const article of articles) {
+// Deploy gate. Whole-file JSON imports are bundled into server output whatever
+// the runtime filter does, so unpublished records must not ship in these files.
+// Keep drafts in an unimported location such as content/drafts/.
+for (const record of nonPublicArticleRecords(allArticleRecords)) {
+  errors.push(`content/articles.json: /ideas/${record.slug} is not public (lifecycle, synthetic flag or missing lifecycle on a research record). Move it out of the shipped JSON.`);
+}
+const registryRecords = JSON.parse(fs.readFileSync(path.join(root, "content", "content-registry.json"), "utf8"));
+for (const record of registryRecords.filter((item) => item.status !== "published")) {
+  errors.push(`content/content-registry.json: ${record.slug} has status ${record.status}; non-published registry records would be bundled into server output.`);
+}
+for (const dir of ["app", "lib", "components"]) {
+  const walk = (current) => fs.readdirSync(current, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(current, entry.name);
+    return entry.isDirectory() ? walk(full) : /\.(ts|tsx|mjs)$/.test(entry.name) ? [full] : [];
+  });
+  for (const file of walk(path.join(root, dir))) {
+    if (fs.readFileSync(file, "utf8").includes("allArticleRecords")) errors.push(`${path.relative(root, file)}: references allArticleRecords; only validators may read unpublished article records`);
+  }
+}
+
+for (const article of allArticleRecords) {
   const route = `/ideas/${article.slug}`;
   if (article.research !== undefined) {
     const result = researchMetadata.safeParse(article.research);
@@ -183,6 +205,9 @@ for (const asset of assets.filter((item) => item.research)) {
   expect(!seriesNumbers.has(seriesNumber), `${asset.url}: duplicate or reserved series number ${seriesNumber}`);
   researchIds.add(record.id);
   seriesNumbers.add(seriesNumber);
+  const registeredSeries = researchSeries[record.series.id];
+  expect(!registeredSeries || registeredSeries.title === record.series.title, `${asset.url}: series title differs from the registered series ${record.series.id}`);
+  expect(record.lifecycle === "published" && record.synthetic !== true, `${asset.url}: public research record without lifecycle published`);
   expect(source?.author === asset.author, `${asset.url}: research author differs between publishing and retrieval`);
   expect(source?.tags.includes(record.id), `${asset.url}: research identifier is missing from retrieval tags`);
   expect(source?.content.includes(record.series.title), `${asset.url}: research series is missing from public grounding content`);
@@ -218,6 +243,36 @@ for (const reservation of reserved) {
     expect(!includesReservation(JSON.stringify(projection)), `${reservation.id}: reservation leaked into ${name}`);
   }
   expect(machineDiscovery.every((output) => !includesReservation(output)), `${reservation.id}: reservation leaked into machine discovery`);
+}
+
+// Non-published wiki notes must not appear in any public projection.
+const withheldWiki = getAllWikiNotes().filter((note) => note.status !== "published");
+for (const note of withheldWiki) {
+  const hits = localSearch(note.title).map((hit) => hit.source);
+  const projections = {
+    "publication index": publicationIndex,
+    "knowledge graph": graph,
+    "public source index": publicSources,
+    "publishing search": searchPublishingIndex({ query: note.title }),
+    "public search": searchPublicContent(note.title),
+    "local Ask context": resolveAskContext(`Explain ${note.title}`, hits),
+    "machine discovery": machineDiscovery
+  };
+  for (const [name, projection] of Object.entries(projections)) {
+    const text = JSON.stringify(projection).toLowerCase();
+    expect(!text.includes(note.slug.toLowerCase()) && !text.includes(note.title.toLowerCase()), `wiki ${note.slug} (${note.status}) leaked into ${name}`);
+  }
+}
+
+// Empty research domains stay unreachable until a published article references them.
+const referencedDomains = new Set(assets.map((asset) => asset.research?.domain).filter(Boolean));
+const publicDomainIds = getPublicResearchDomains().map((domain) => domain.id);
+for (const domain of researchDomains) {
+  expect(publicDomainIds.includes(domain.id) === (domain.established || referencedDomains.has(domain.id)), `research domain ${domain.id}: public visibility does not match established or referenced state`);
+}
+if (!referencedDomains.has("applied-intelligence")) {
+  const projected = JSON.stringify([publicationIndex, graph, publicSources, machineDiscovery]).toLowerCase();
+  expect(!projected.includes("applied intelligence") && !projected.includes("applied-intelligence"), "empty domain Applied Intelligence appears on a public surface");
 }
 
 const publishingSearchCases = [

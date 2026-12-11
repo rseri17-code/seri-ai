@@ -14,6 +14,7 @@ import {
   type Project,
   type PublicationRevision
 } from "../content/site";
+import { isPublicArticle, publicResearchDomains, researchDomains } from "../content/research-lifecycle";
 import { asSentence, formatNaturalList, getPublishedWikiNotes, proseList, type WikiNote } from "./content";
 
 export type PublishingStatus = "draft" | "review" | "approved" | "published" | "archived" | "planned";
@@ -55,6 +56,7 @@ export const defaultDate = "2026-07-16";
 const referenceDate = "2026-07-25";
 const frameworkLayerNames = operationalIntelligenceFramework.layers.map((layer) => layer.name);
 let publishingIndexCache: PublishingAsset[] | null = null;
+let editorialIndexCache: PublishingAsset[] | null = null;
 let knowledgeGraphCache: { nodes: PublishingAsset[]; relationships: PublishingRelationship[] } | null = null;
 
 const referencePublicationAssets = [
@@ -194,7 +196,8 @@ function articleWorksheetContent(article: Article) {
 function articleAsset(article: Article): PublishingAsset {
   const content = `${article.title}. ${article.dek}. ${article.body.join(" ")} ${articleWorksheetContent(article)}`;
   const versionHistory = article.versionHistory ?? baseVersion(article.date);
-  const seriesTags = article.research ? [article.research.series.title, article.research.id] : [];
+  const domainTitle = researchDomains.find((domain) => domain.id === article.research?.domain)?.title;
+  const seriesTags = article.research ? [article.research.series.title, article.research.id, ...(domainTitle ? [domainTitle] : [])] : [];
   const frameworkLayers = inferFrameworkLayers(content, article.theme === "Operational Intelligence" ? frameworkLayerNames.slice(0, 3) : []);
   const asset: PublishingAsset = {
     id: `article:${article.slug}`,
@@ -496,16 +499,12 @@ function contentMatches(content: string, terms: string[]) {
   return terms.some((term) => lower.includes(term.toLowerCase()));
 }
 
-export function buildPublishingIndex() {
-  if (publishingIndexCache) {
-    return publishingIndexCache;
-  }
-
+function collectAssets() {
   const assets = [
     publicationSpineAsset(),
     ...contentRegistry.map(registryAsset),
     ...referencePublicationAssets.map(referencePublicationAsset),
-    ...articles.map(articleAsset),
+    ...articles.filter(isPublicArticle).map(articleAsset),
     ...patterns.map(patternAsset),
     ...projects.map(projectAsset),
     ...products.map(productAsset),
@@ -521,8 +520,27 @@ export function buildPublishingIndex() {
     }
   }
 
-  publishingIndexCache = [...byUrl.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title));
+  return [...byUrl.values()].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title));
+}
+
+/**
+ * Editorial view: every admitted record in any status. For the protected admin
+ * page and validators only. Public projections must use buildPublishingIndex.
+ */
+export function buildEditorialIndex() {
+  editorialIndexCache ??= collectAssets();
+  return editorialIndexCache;
+}
+
+/** Public view. Allow-list on status, so the graph, search, RSS, sitemap and llms.txt inherit it. */
+export function buildPublishingIndex() {
+  publishingIndexCache ??= buildEditorialIndex().filter((asset) => asset.status === "published");
   return publishingIndexCache;
+}
+
+/** Research domains that may be named publicly. Empty domains stay hidden until a published article references them. */
+export function getPublicResearchDomains() {
+  return publicResearchDomains(buildPublishingIndex().map((asset) => asset.research?.domain));
 }
 
 export function getShareableReferenceRoutes() {

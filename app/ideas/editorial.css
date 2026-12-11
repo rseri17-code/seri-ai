@@ -202,3 +202,15 @@
   width: min(100%, 26rem);
   height: auto;
 }
+
+.editorial-backlink-row {
+  margin: 0 0 0.75rem;
+}
+
+.editorial-backlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--editorial-link);
+  text-decoration-line: underline;
+}

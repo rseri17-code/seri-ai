@@ -98,6 +98,11 @@ export default function LibraryPage() {
               ))}
             </div>
           </Card>
+          <p className="md:col-span-2">
+            <Link href="/ideas" className="inline-flex min-h-[44px] items-center text-sm font-semibold text-signal hover:text-amber">
+              Browse the essay index
+            </Link>
+          </p>
           <div className="grid gap-4 md:grid-cols-2">
             {articles.map((article) => (
               <Link key={article.slug} href={`/ideas/${article.slug}`}>

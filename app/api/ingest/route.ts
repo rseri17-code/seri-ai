@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
+import * as z from "zod";
 import { embedText } from "@/lib/ai";
 import { isPublicSafe } from "@/lib/compliance";
 import { buildPublicSourceIndex } from "@/lib/content";

@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROPOSAL: Writing | Ravikanth Seri</title><meta name="robots" content="noindex"><style>
+@font-face{font-family:"Source Serif 4 Editorial";src:url("../../../public/fonts/editorial/source-serif-4-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Inter Editorial";src:url("../../../public/fonts/editorial/inter-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono Editorial";src:url("../../../public/fonts/editorial/ibm-plex-mono-latin.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--paper:#F5F3EE;--ink:#191B1D;--teal:#287C73;--link:#1E675F;--muted:#565B58;--rule:#D2D1C8;--control:#898D86;
+--serif:"Source Serif 4 Editorial",Georgia,"Times New Roman",serif;--sans:"Inter Editorial",system-ui,sans-serif;--mono:"IBM Plex Mono Editorial",ui-monospace,monospace;
+--gutter:clamp(1.25rem,5vw,4rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.6 var(--sans)}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.shell{width:min(100%,75rem);margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999px}.skip:focus{left:var(--gutter);top:.5rem;background:var(--ink);color:var(--paper);padding:.75rem 1rem;z-index:5}
+.proposal{border-bottom:1px solid var(--rule);font:400 .8125rem/1.5 var(--mono);color:var(--muted);padding-block:.5rem}
+.label{font:600 .8125rem/1.5 var(--mono);color:var(--link);letter-spacing:.09em;text-transform:uppercase}
+.meta{font:400 .8125rem/1.6 var(--mono);color:var(--muted)}
+/* header */
+.site-head{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem}
+.brand{display:flex;flex-direction:column;justify-content:center;min-height:44px;color:var(--ink);text-decoration:none}
+.brand b{font:600 1.0625rem/1.2 var(--serif)}.brand span{font:400 .8125rem/1.4 var(--sans);color:var(--muted)}
+.nav{display:none;gap:.25rem}
+.nav a,.btn-ask,.menu summary{display:inline-flex;align-items:center;min-height:44px;padding-inline:.875rem;color:var(--ink);text-decoration:none;font:500 .9375rem/1 var(--sans)}
+.nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--teal)}
+.btn-ask{border:1px solid var(--ink);padding-inline:1rem;font-weight:600}
+.tools{display:flex;align-items:center;gap:.5rem}
+.menu{position:relative}.menu summary{list-style:none;border:1px solid var(--control);cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.menu ul{position:absolute;right:0;top:calc(100% + .5rem);width:14rem;background:var(--paper);border:1px solid var(--ink);z-index:4}
+.menu li+li{border-top:1px solid var(--rule)}
+.menu li a{display:flex;align-items:center;min-height:48px;padding-inline:1rem;color:var(--ink);text-decoration:none;font:500 1rem/1.2 var(--sans)}
+.menu li a[aria-current=page]{box-shadow:inset 3px 0 0 var(--teal)}
+@media(min-width:56rem){.nav{display:flex}.menu{display:none}}
+/* hero */
+.hero{padding-block:clamp(2.5rem,6vw,5.5rem) clamp(2.5rem,5vw,4rem)}
+.hero-grid{display:grid;gap:2.5rem 4rem}
+.kicker{margin-block-end:1.25rem}
+h1.title{font:600 clamp(2.25rem,5.4vw,4.25rem)/1.05 var(--serif);letter-spacing:-.025em;text-wrap:balance;max-width:19ch}
+.lead{margin-block-start:1.75rem;max-width:62ch;font-size:clamp(1.0625rem,1.5vw,1.1875rem);line-height:1.7}
+.aside-note{margin-block-start:1.25rem;max-width:62ch;padding-inline-start:1rem;border-inline-start:2px solid var(--teal);color:var(--ink);line-height:1.65}
+.cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.5rem;font:600 1rem/1.2 var(--sans);text-decoration:none;border:1px solid var(--ink)}
+.btn-primary{background:var(--link);border-color:var(--link);color:var(--paper)}
+.btn-secondary{background:transparent;color:var(--ink)}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.byline{border-block-start:2px solid var(--ink);padding-block-start:1rem;align-self:start}
+.byline .name{font:600 1.5rem/1.2 var(--serif)}
+.byline p+p{margin-block-start:.35rem}
+@media(min-width:60rem){.hero-grid{grid-template-columns:minmax(0,1fr) 17rem;align-items:start}.byline{margin-block-start:.5rem}}
+/* sections */
+.section{padding-block:clamp(2.5rem,5vw,4.5rem);border-top:1px solid var(--rule)}
+.section-head{display:grid;gap:.75rem;margin-block-end:2rem}
+h2.h2{font:600 clamp(1.625rem,3vw,2.375rem)/1.15 var(--serif);letter-spacing:-.015em;max-width:24ch;text-wrap:balance}
+.dek{max-width:62ch;color:var(--muted);font-size:1.0625rem;line-height:1.65}
+.fig{margin:0;border-top:2px solid var(--ink);padding-top:1.25rem}
+.fig svg{display:block;width:100%;height:auto}
+.fig .svg-m{display:none}
+.fig figcaption{margin-block-start:1rem;max-width:68ch;color:var(--muted);font-size:.9375rem;line-height:1.6}
+.alt{margin-block-start:.75rem;max-width:68ch;font-size:.9375rem}
+.alt summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--link);font-weight:600}
+.alt ol{padding-block:.5rem;list-style:decimal;padding-inline-start:1.25rem}.alt li{padding-block:.2rem}
+@media(max-width:47.99rem){.fig .svg-d{display:none}.fig .svg-m{display:block;max-width:26rem;margin-inline:auto}}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;gap:.5rem 2.5rem;padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.row h3{font:600 clamp(1.25rem,2vw,1.625rem)/1.2 var(--serif)}
+.row p{max-width:62ch}
+.row h3 a{display:inline-block;min-height:44px;color:var(--ink);text-decoration:none}.row h3 a:hover{text-decoration:underline}
+.row .go{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(min-width:48rem){.row{grid-template-columns:minmax(10rem,1fr) minmax(0,3fr)}}
+/* ops frame */
+.frame{border:1px solid var(--ink)}
+.frame-head{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;justify-content:space-between;background:var(--ink);color:var(--paper);padding:.75rem 1.25rem;font:400 .8125rem/1.6 var(--mono)}
+.rail{display:flex;overflow-x:auto;border-bottom:1px solid var(--rule)}
+.rail li{flex:none;min-height:44px;display:flex;align-items:center;padding-inline:1rem;font:500 .875rem/1 var(--sans);color:var(--ink);border-right:1px solid var(--rule)}
+.rail li[aria-current=step]{background:var(--ink);color:var(--paper)}
+.frame-body{padding:1.5rem 1.25rem}
+.frame-body h3{font:600 1.375rem/1.25 var(--serif);max-width:30ch}
+.frame-body p{margin-block-start:.75rem;max-width:62ch}
+.frame-foot{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;border-top:1px solid var(--rule);padding:1rem 1.25rem}
+.keep{margin-block-start:1rem;color:var(--muted);font-size:.9375rem;max-width:68ch}
+/* lists */
+.pairs{display:grid;gap:0}
+@media(min-width:48rem){.pairs{grid-template-columns:1fr 1fr;gap:0 3rem}}
+.close h2{max-width:26ch}
+/* footer */
+.foot{background:var(--ink);color:var(--paper);padding-block:2.5rem;margin-block-start:0}
+.foot a{color:var(--paper)}
+.foot p{max-width:62ch}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 .5rem;margin-block-start:1rem}
+.foot li a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding-inline:.5rem}
+.foot .elsewhere{font:600 .8125rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-block-start:1.5rem}
+/* discovery */
+.search{display:flex;flex-wrap:wrap;gap:.75rem;margin-block-start:2rem;max-width:40rem}
+.search label{flex:1 0 100%;font-weight:600}
+.search input{flex:1 1 14rem;min-height:48px;padding:.5rem .875rem;font:400 1rem/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--control);border-radius:0}
+.search button{min-height:48px;padding-inline:1.5rem;font:600 1rem/1 var(--sans);color:var(--paper);background:var(--link);border:1px solid var(--link);border-radius:0;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:1rem}
+.chips a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding-inline:.875rem;border:1px solid var(--control);color:var(--ink);text-decoration:none;font:500 .9375rem/1 var(--sans)}
+.chips a span{font:400 .8125rem/1 var(--mono);color:var(--muted)}
+.chips a[aria-current=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips a[aria-current=true] span{color:var(--paper)}
+.layout{display:grid;gap:2.5rem 4rem}
+@media(min-width:64rem){.layout{grid-template-columns:minmax(0,1fr) 16rem}.rail-aside{position:sticky;top:1.5rem;align-self:start}}
+.entry{display:grid;gap:.5rem 2.5rem;padding-block:1.5rem;border-bottom:1px solid var(--rule)}
+.entry h3{font:600 clamp(1.25rem,2.2vw,1.75rem)/1.2 var(--serif)}
+.entry h3 a{color:var(--ink);text-decoration:none;display:inline-block;min-height:44px}
+.entry h3 a:hover{text-decoration:underline}
+.entry .dek{font-size:1rem;margin-block-start:.5rem}
+.entry .side{display:flex;flex-direction:column;gap:.25rem}
+@media(min-width:48rem){.entry{grid-template-columns:minmax(10rem,1fr) minmax(0,3fr)}}
+.specimen{border:1px dashed var(--control);padding:1.25rem;margin-block-start:1.5rem}
+.panel{border-top:1px solid var(--rule);padding-block:1.25rem}
+.panel h2{font:650 .875rem/1.4 var(--sans)}
+.panel li a{display:flex;align-items:center;min-height:44px;justify-content:space-between;gap:1rem}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a><div class="proposal"><div class="shell">PROPOSAL prototype, rendered outside the app. Research discovery page. The title is the live /ideas H1. Controls and series blocks are proposals.</div></div><header class="site-head"><div class="shell"><div class="bar">
+<a class="brand" href="/"><b>Ravikanth Seri</b><span>Public professional home</span></a>
+<nav aria-label="Primary navigation" class="nav">
+<a href="/work">Work</a><a href="/framework">Framework</a><a href="/library" aria-current="page">Writing</a><a href="/background">About</a><a href="/contact">Contact</a></nav>
+<div class="tools"><a class="btn-ask" href="/ask" aria-label="Ask the public record">Ask</a>
+<details class="menu"><summary aria-label="Open navigation menu">Menu</summary><ul>
+<li><a href="/work">Work</a></li><li><a href="/framework">Framework</a></li><li><a href="/library" aria-current="page">Writing</a></li><li><a href="/background">About</a></li><li><a href="/contact">Contact</a></li></ul></details></div>
+</div></div></header>
+<main id="main">
+<section class="hero" style="padding-bottom:2rem"><div class="shell">
+<p class="label kicker">Writing</p>
+<h1 class="title" style="max-width:22ch">Essays, memos, and field notes on Operational Intelligence.</h1>
+<p class="dek" style="margin-top:1.5rem">13 published entries. PROPOSAL: browse by classification, or search the whole public knowledge base.</p>
+<form class="search" role="search" action="/search" method="get"><label for="q">Search the public knowledge base</label><input id="q" name="q" type="search" autocomplete="off"><button type="submit">Search</button></form>
+<nav aria-label="Classification" class="chips">
+<a href="/ideas" aria-current="true">All <span>13</span></a><a href="/ideas?classification=operational-intelligence">Operational Intelligence <span>4</span></a><a href="/ideas?classification=agentic-systems">Agentic Systems <span>2</span></a><a href="/ideas?classification=ai-evaluation">AI Evaluation <span>2</span></a><a href="/ideas?classification=transaction-intelligence">Transaction Intelligence <span>1</span></a><a href="/ideas?classification=enterprise-observability">Enterprise Observability <span>1</span></a><a href="/ideas?classification=ai-native-incident-investigation">AI-native Incident Investigation <span>1</span></a><a href="/ideas?classification=knowledge-graphs">Knowledge Graphs <span>1</span></a><a href="/ideas?classification=operational-intelligence-evidence">Operational Intelligence Evidence <span>1</span></a></nav>
+</div></section>
+<section class="section" style="border-top:0;padding-top:1.5rem"><div class="shell"><div class="layout">
+<div><h2 class="label" style="margin-bottom:1rem">Chronological, newest first</h2>
+<ul style="border-top:2px solid var(--ink)"><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Operational Intelligence</p><p class="meta">2026-10-08 · 2 min</p></div><div><h3><a href="/ideas/causal-graphs-earned-through-investigation">A Causal Graph Earned Through Investigation</a></h3><p class="dek">Each investigation should extend the dependency map and preserve evidence the next investigation can test.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Operational Intelligence</p><p class="meta">2026-09-21 · 3 min</p></div><div><h3><a href="/ideas/batch-intelligence">Batch Intelligence</a></h3><p class="dek">For services, context is topology and deployments. For batch, context is the execution graph.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Operational Intelligence Evidence</p><p class="meta">2026-07-30 · 6 min</p></div><div><h3><a href="/ideas/oi-room-001-control-comparison">OI-ROOM-001 Control Comparison</a></h3><p class="dek">A public-safe field note for testing Operational Intelligence against dashboard-only, chatbot-only, and ticket-only investigation modes.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Operational Intelligence</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/operational-intelligence-is-the-new-control-plane">Operational Intelligence Is the New Control Plane</a></h3><p class="dek">Why enterprises need systems that reason across signals, workflows, people, and outcomes.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Agentic Systems</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/agentic-incident-investigation">Agentic Incident Investigation Without Losing Control</a></h3><p class="dek">How AI agents can accelerate enterprise investigations while keeping evidence, provenance, and accountability intact.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Transaction Intelligence</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/transaction-intelligence-for-complex-enterprises">Transaction Intelligence for Complex Enterprises</a></h3><p class="dek">Moving from isolated telemetry to transaction-aware explanations of customer and business impact.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">AI Evaluation</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/evaluating-ai-for-operational-work">Evaluating AI for Operational Work</a></h3><p class="dek">A practical evaluation model for enterprise AI assistants that must be useful under uncertainty.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Operational Intelligence</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/the-operational-intelligence-stack">The Operational Intelligence Stack</a></h3><p class="dek">A reference model for moving from telemetry collection to enterprise explanation and improvement.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">Enterprise Observability</p><p class="meta">2026-07-05 · 3 min</p></div><div><h3><a href="/ideas/why-dashboards-are-not-intelligence">Why Dashboards Are Not Intelligence</a></h3><p class="dek">Dashboards expose signals. Intelligence explains meaning, impact, confidence, and next action.</p></div></li><li class="entry"><div class="side"><p class="label" style="text-transform:none;letter-spacing:0">AI-native Incident Investigation</p><p class="meta">2026-07-05 · 4 min</p></div><div><h3><a href="/ideas/incident-investigation-as-a-product-experience">Incident Investigation as a Product Experience</a></h3><p class="dek">What changes when incident investigation is designed as a guided product, not a frantic search session.</p></div></li></ul>
+<p class="meta" style="margin-top:1rem">Three older entries omitted from this prototype. The live list renders all 13.</p>
+<div class="specimen"><p class="label" style="text-transform:none;letter-spacing:0">SPECIMEN, not a published series</p><p class="meta" style="margin-top:.5rem">ID: example-id · Series title · No. 1 · Kind: hypothesis | reference-architecture | validated-outcome</p><p style="margin-top:.75rem;max-width:62ch">PROPOSAL: when an entry carries research metadata, its row shows series title, number and kind in this line. Rows without metadata show nothing extra. Reserved series entries are never listed until published.</p></div>
+</div>
+<aside class="rail-aside" aria-label="Related surfaces"><div class="panel"><h2>Other ways in</h2><ul>
+<li><a href="/library"><span>Library: all public assets</span></a></li><li><a href="/search"><span>Search</span></a></li><li><a href="/framework"><span>Framework</span></a></li><li><a href="/investigation-room"><span>Operations Room</span></a></li></ul></div></aside>
+</div></div></section>
+<section class="section" aria-labelledby="hub-h"><div class="shell">
+<div class="section-head"><p class="label">How entries connect</p><h2 class="h2" id="hub-h">Every entry links outward to the evidence.</h2></div>
+<figure class="fig"><svg class="svg-d" viewBox="0 0 1120 360" role="img" aria-labelledby="ht hd" xmlns="http://www.w3.org/2000/svg"><title id="ht">Where an entry links outward</title><desc id="hd">Each published entry links to the Operational Intelligence Doctrine, the Operational Intelligence Framework and the Operations Room, and offers prompts that open Ask with a question about the entry. Ask answers from approved public content and cites sources.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191B1D"/></marker><marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#287C73"/></marker></defs>
+<rect x="40" y="130" width="320" height="100" fill="#191B1D"/><text x="60" y="160" font-family="IBM Plex Mono Editorial, ui-monospace, monospace" font-size="12" font-weight="400" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D" letter-spacing="1"><tspan x="60" dy="0">PUBLISHED ENTRY</tspan></text><text x="60" y="190" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="20" font-weight="600" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D"><tspan x="60" dy="0">Essay, memo or field note</tspan></text><text x="60" y="214" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D"><tspan x="60" dy="0">with a stable URL</tspan></text>
+<line x1="362" y1="180" x2="598" y2="49" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ah)"/><rect x="600" y="10" width="480" height="78" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="620" y="42" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="18" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Operational Intelligence Doctrine</tspan></text><text x="620" y="66" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Definitions and bibliography</tspan></text><line x1="362" y1="180" x2="598" y2="137" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ah)"/><rect x="600" y="98" width="480" height="78" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="620" y="130" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="18" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Operational Intelligence Framework</tspan></text><text x="620" y="154" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Reference architecture and ten layers</tspan></text><line x1="362" y1="180" x2="598" y2="225" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ah)"/><rect x="600" y="186" width="480" height="78" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="620" y="218" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="18" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Operations Room</tspan></text><text x="620" y="242" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Replay the synthetic case OI-ROOM-001</tspan></text><line x1="362" y1="180" x2="598" y2="313" stroke="#287C73" stroke-width="2" marker-end="url(#at)"/><rect x="600" y="274" width="480" height="78" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="620" y="306" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="18" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Ask</tspan></text><text x="620" y="330" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="620" dy="0">Prompts open a question about the entry; answers cite sources</tspan></text>
+</svg><svg class="svg-m" viewBox="0 0 360 520" role="img" aria-labelledby="hmt hmd" xmlns="http://www.w3.org/2000/svg"><title id="hmt">Where an entry links outward</title><desc id="hmd">Each published entry links to the Operational Intelligence Doctrine, the Operational Intelligence Framework and the Operations Room, and offers prompts that open Ask with a question about the entry.</desc><defs><marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#191B1D"/></marker><marker id="atm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#287C73"/></marker></defs>
+<rect x="4" y="4" width="352" height="92" fill="#191B1D"/><text x="18" y="30" font-family="IBM Plex Mono Editorial, ui-monospace, monospace" font-size="12" font-weight="400" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D" letter-spacing="1"><tspan x="18" dy="0">PUBLISHED ENTRY</tspan></text><text x="18" y="58" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="19" font-weight="600" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D"><tspan x="18" dy="0">Essay, memo or field note</tspan></text><text x="18" y="80" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#F5F3EE" text-anchor="start" data-bg="#191B1D"><tspan x="18" dy="0">with a stable URL</tspan></text>
+<line x1="180" y1="96" x2="180" y2="126" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="4" y="128" width="352" height="68" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="16" y="154" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="17" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Operational Intelligence Doctrine</tspan></text><text x="16" y="176" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Definitions and bibliography</tspan></text><line x1="180" y1="196" x2="180" y2="224" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="4" y="226" width="352" height="68" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="16" y="252" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="16" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Operational Intelligence Framework</tspan></text><text x="16" y="274" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Reference architecture and ten layers</tspan></text><line x1="180" y1="294" x2="180" y2="322" stroke="#191B1D" stroke-width="1.5" marker-end="url(#ahm)"/><rect x="4" y="324" width="352" height="68" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="16" y="350" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="17" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Operations Room</tspan></text><text x="16" y="372" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Replay the synthetic case OI-ROOM-001</tspan></text><line x1="180" y1="392" x2="180" y2="420" stroke="#287C73" stroke-width="1.5" marker-end="url(#atm)"/><rect x="4" y="422" width="352" height="68" fill="none" stroke="#191B1D" stroke-width="1.5"/><text x="16" y="448" font-family="Source Serif 4 Editorial, Georgia, serif" font-size="17" font-weight="600" fill="#191B1D" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Ask</tspan></text><text x="16" y="470" font-family="Inter Editorial, system-ui, sans-serif" font-size="14" font-weight="400" fill="#565B58" text-anchor="start" data-bg="#F5F3EE"><tspan x="16" dy="0">Prompts open a question about the entry</tspan></text>
+</svg><figcaption>Figure 1. Outbound links observed on the live article pages: Operations Room, Operational Intelligence Doctrine, Operational Intelligence Framework, and Ask prompts.</figcaption></figure>
+<details class="alt"><summary>Text alternative for the diagram</summary><ol><li>A published entry links to the Operational Intelligence Doctrine.</li><li>It links to the Operational Intelligence Framework.</li><li>It links to the Operations Room, where the synthetic case OI-ROOM-001 can be replayed.</li><li>It offers prompts that open Ask with a question about the entry. Ask answers from approved public content and cites sources.</li></ol></details>
+</div></section>
+</main><footer class="foot"><div class="shell">
+<p>My public professional home for Operational Intelligence: technical work you can inspect, with no employer data.</p>
+<p class="elsewhere">Elsewhere</p>
+<ul><li><a href="/search">Search</a></li><li><a href="https://github.com/rseri17-code">GitHub</a></li><li><a href="/rss.xml">RSS</a></li><li><a href="/ideas">All writing</a></li></ul>
+<p class="meta" style="color:var(--paper);margin-top:1rem;font-size:.8125rem">Public artifacts and synthetic examples only. Private systems remain out of scope.</p>
+</div></footer></body></html>
